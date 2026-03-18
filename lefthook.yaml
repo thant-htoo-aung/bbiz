@@ -1,9 +1,15 @@
 pre-commit:
   parallel: false
   commands:
+    prettier:
+      run: |
+        docker-compose exec app sh -c "cd /var/www/frontend && npm run format"
     frontend-type-check:
       run: |
         docker-compose exec -T app sh -c "cd /var/www/frontend && npm run type-check"
+    lint:
+      run: |
+        docker-compose exec app sh -c "cd /var/www/frontend && npm run lint"
     backend-pint:
       run: |
         docker-compose exec -T app sh -c "cd /var/www/backend && ./vendor/bin/pint"
