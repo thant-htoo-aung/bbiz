@@ -1,0 +1,15 @@
+<?php
+
+use App\Http\Controllers\Api\Admin\CarController;
+use App\Http\Controllers\Api\Admin\CustomerController;
+use App\Http\Controllers\Api\Admin\DriverController;
+use App\Http\Controllers\Api\Admin\GateController;
+use App\Http\Controllers\Api\Admin\ItemController;
+use Illuminate\Support\Facades\Route;
+
+Route::apiResource('gates', GateController::class)->except(['create', 'edit']);
+Route::apiResource('cars', CarController::class)->except(['create', 'edit']);
+Route::apiResource('drivers', DriverController::class)->except(['create', 'edit']);
+Route::apiResource('customers', CustomerController::class)->except(['create', 'edit']);
+Route::apiResource('items', ItemController::class)->except(['create', 'edit']);
+

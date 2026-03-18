@@ -1,0 +1,47 @@
+import HomeRouter from '@/features/Home/HomeRouter.vue'
+
+export const ADMIN_PORTAL_ROUTE = {
+  path: '/admin',
+  component: HomeRouter,
+  meta: { requiresAuth: true, adminOnly: true, title: 'Admin' },
+  children: [
+    {
+      path: '',
+      name: 'admin-dashboard',
+      component: () => import('@/features/Home/admin/pages/AdminDashboardPage.vue'),
+      meta: { requiresAuth: true, adminOnly: true, title: 'Admin Dashboard' },
+    },
+    {
+      path: 'gates',
+      name: 'admin-gates',
+      component: () => import('@/features/Home/client/gate/pages/GatePage.vue'),
+      meta: { requiresAuth: true, adminOnly: true, title: 'Gates' },
+    },
+    {
+      path: 'cars',
+      name: 'admin-cars',
+      component: () => import('@/features/Home/client/car/pages/CarPage.vue'),
+      meta: { requiresAuth: true, adminOnly: true, title: 'Cars' },
+    },
+    {
+      path: 'drivers',
+      name: 'admin-drivers',
+      component: () => import('@/features/Home/client/driver/pages/DriverPage.vue'),
+      meta: { requiresAuth: true, adminOnly: true, title: 'Drivers' },
+    },
+    {
+      path: 'customers',
+      name: 'admin-customers',
+      component: () => import('@/features/Home/client/customer/pages/CustomerPage.vue'),
+      meta: { requiresAuth: true, adminOnly: true, title: 'Customers' },
+    },
+    {
+      path: 'inventory',
+      name: 'admin-inventory',
+      component: () => import('@/features/Home/client/inventory/pages/InventoryPage.vue'),
+      meta: { requiresAuth: true, adminOnly: true, title: 'Inventory' },
+    },
+  ],
+}
+
+export default [ADMIN_PORTAL_ROUTE]

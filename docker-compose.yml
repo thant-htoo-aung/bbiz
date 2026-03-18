@@ -1,0 +1,65 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile
+    container_name: bbiz-app
+    environment:
+      APP_ENV: local
+    volumes:
+      - ./backend:/var/www/backend
+      - ./frontend:/var/www/frontend
+      - vendor:/var/www/backend/vendor
+      - backend-node-modules:/var/www/backend/node_modules
+      - frontend-node-modules:/var/www/frontend/node_modules
+      - ./docker/web/entrypoint.sh:/usr/local/bin/entrypoint.sh
+      - ./docker/web/supervisor.conf:/etc/supervisor/conf.d/supervisor.conf
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+    depends_on:
+      - mysql
+    networks:
+      - bbiz-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: bbiz-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bbiz
+      MYSQL_USER: bbiz_admin
+      MYSQL_PASSWORD: bbiz_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/mysql/data:/var/lib/mysql
+    networks:
+      - bbiz-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: bbiz-phpmyadmin
+    restart: always
+    environment:
+      PMA_ARBITRARY: 1
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - mysql
+    ports:
+      - "8080:80"
+    networks:
+      - bbiz-network
+
+networks:
+  bbiz-network:
+    driver: bridge
+
+volumes:
+  vendor:
+  backend-node-modules:
+  frontend-node-modules:
