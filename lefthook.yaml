@@ -1,0 +1,10 @@
+pre-commit:
+  parallel: false
+  commands:
+    frontend-type-check:
+      run: |
+        docker-compose exec -T app sh -c "cd /var/www/frontend && npm run type-check"
+    backend-pint:
+      run: |
+        docker-compose exec -T app sh -c "cd /var/www/backend && ./vendor/bin/pint"
+

@@ -67,3 +67,19 @@ Default user created during seeding:
 - **View logs**: `docker logs -f bbiz-app`
 - **Run Artisan commands**: `docker exec bbiz-app php backend/artisan <command>`
 - **Run NPM commands**: `docker exec bbiz-app npm --prefix /var/www/frontend <command>`
+
+## ✅ Git Hooks (Lefthook)
+
+This repo uses Lefthook to run frontend and backend checks on `pre-commit` (inside the `app` container).
+
+1. Install Lefthook (macOS):
+   ```bash
+   brew install lefthook
+   ```
+
+2. Install hooks:
+   ```bash
+   lefthook install
+   ```
+
+Config lives in `lefthook.yaml`.
