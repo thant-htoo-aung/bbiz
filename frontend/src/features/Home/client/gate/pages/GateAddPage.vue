@@ -37,4 +37,3 @@ async function createGate(data: Partial<Gate>) {
     </div>
   </div>
 </template>
-

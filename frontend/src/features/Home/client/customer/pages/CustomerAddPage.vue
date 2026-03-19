@@ -37,4 +37,3 @@ async function createCustomer(data: Partial<Customer>) {
     </div>
   </div>
 </template>
-

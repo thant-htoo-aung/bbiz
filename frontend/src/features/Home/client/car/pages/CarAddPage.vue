@@ -28,8 +28,12 @@ async function createCar(data: Partial<Car>) {
     </div>
 
     <div class="rounded-lg bg-white p-6 shadow-sm">
-      <CarForm submit-text="Create" :loading="saving" @submit="createCar" @cancel="router.push('/cars')" />
+      <CarForm
+        submit-text="Create"
+        :loading="saving"
+        @submit="createCar"
+        @cancel="router.push('/cars')"
+      />
     </div>
   </div>
 </template>
-

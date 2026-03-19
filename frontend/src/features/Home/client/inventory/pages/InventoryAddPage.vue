@@ -28,8 +28,12 @@ async function createItem(data: Partial<Item>) {
     </div>
 
     <div class="rounded-lg bg-white p-6 shadow-sm">
-      <ItemForm submit-text="Create" :loading="saving" @submit="createItem" @cancel="router.push('/inventory')" />
+      <ItemForm
+        submit-text="Create"
+        :loading="saving"
+        @submit="createItem"
+        @cancel="router.push('/inventory')"
+      />
     </div>
   </div>
 </template>
-

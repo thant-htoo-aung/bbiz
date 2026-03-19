@@ -116,4 +116,3 @@ onMounted(load)
     <div v-else class="rounded-lg bg-white p-6 shadow-sm">Not found.</div>
   </div>
 </template>
-

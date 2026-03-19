@@ -37,4 +37,3 @@ async function createDriver(data: Partial<Driver>) {
     </div>
   </div>
 </template>
-
