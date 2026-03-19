@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+@layer base {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    @apply rounded-md border-gray-300 px-4 py-2.5 text-base shadow-sm focus:border-blue-500 focus:ring-blue-500;
+  }
+}
+
 :root {
   --foreground: #171717;
   --background: #ffffff;
