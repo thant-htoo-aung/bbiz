@@ -147,8 +147,8 @@ onMounted(() => trackingStore.fetchAll())
               <td class="px-6 py-4 whitespace-nowrap">
                 {{ t.driver?.name ?? t.driver_id ?? '-' }}
               </td>
-              <td class="px-6 py-4 whitespace-nowrap">{{ t.departure_at }}</td>
-              <td class="px-6 py-4 whitespace-nowrap">{{ t.arrival_at ?? '-' }}</td>
+              <td class="px-6 py-4 whitespace-nowrap">{{ t.departure_at }} {{ t.departure_location ?? '-' }}</td>
+              <td class="px-6 py-4 whitespace-nowrap">{{ t.arrival_at}} {{ t.arrival_location ?? '-' }}</td>
               <td class="px-6 py-4 whitespace-nowrap">{{ t.status }}</td>
               <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
                 <router-link
