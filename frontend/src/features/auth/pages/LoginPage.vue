@@ -5,4 +5,3 @@ import Login from '@/views/Login.vue'
 <template>
   <Login />
 </template>
-

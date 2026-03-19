@@ -25,6 +25,7 @@ class GateController extends Controller
     public function store(GateStoreRequest $request): GateResource
     {
         $gate = $this->gateService->create($request->validated());
+
         return new GateResource($gate);
     }
 
@@ -36,13 +37,14 @@ class GateController extends Controller
     public function update(GateUpdateRequest $request, Gate $gate): GateResource
     {
         $gate = $this->gateService->update($gate, $request->validated());
+
         return new GateResource($gate);
     }
 
     public function destroy(Gate $gate)
     {
         $this->gateService->delete($gate);
+
         return response()->noContent();
     }
 }
-

@@ -20,8 +20,14 @@
     <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-gray-800">
       <h2 class="mb-4 text-xl font-bold">System Status</h2>
       <div class="space-y-2">
-        <p>You are logged in as <strong>{{ user?.name }}</strong> with the role of <strong>{{ user?.role }}</strong>.</p>
-        <p>Current email: <span class="text-blue-500">{{ user?.email }}</span></p>
+        <p>
+          You are logged in as <strong>{{ user?.name }}</strong> with the role of
+          <strong>{{ user?.role }}</strong
+          >.
+        </p>
+        <p>
+          Current email: <span class="text-blue-500">{{ user?.email }}</span>
+        </p>
       </div>
     </div>
   </div>

@@ -9,12 +9,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::prefix('client')->group(function () {
-        require __DIR__ . '/api/client.php';
+        require __DIR__.'/api/client.php';
     });
 
     Route::prefix('admin')
         ->middleware(['system-admin'])
         ->group(function () {
-            require __DIR__ . '/api/admin.php';
+            require __DIR__.'/api/admin.php';
         });
 });

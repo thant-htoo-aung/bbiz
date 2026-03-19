@@ -8,9 +8,7 @@ use Illuminate\Support\Collection;
 
 class CustomerService
 {
-    public function __construct(private readonly CustomerRepository $customerRepository)
-    {
-    }
+    public function __construct(private readonly CustomerRepository $customerRepository) {}
 
     public function all(): Collection
     {
@@ -32,4 +30,3 @@ class CustomerService
         $this->customerRepository->delete($customer);
     }
 }
-

@@ -8,12 +8,8 @@ const authStore = useAuthStore()
 </script>
 
 <template>
-  <header
-    class="sticky top-0 z-40 flex w-full bg-white shadow-sm dark:bg-gray-800"
-  >
-    <div
-      class="flex flex-grow items-center justify-between px-4 py-4 md:px-6 2xl:px-11"
-    >
+  <header class="sticky top-0 z-40 flex w-full bg-white shadow-sm dark:bg-gray-800">
+    <div class="flex flex-grow items-center justify-between px-4 py-4 md:px-6 2xl:px-11">
       <div class="flex items-center gap-2 sm:gap-4 lg:hidden">
         <!-- Hamburger Toggle Button -->
         <button
@@ -47,9 +43,7 @@ const authStore = useAuthStore()
               class="relative flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-gray-500 hover:text-blue-500 dark:border-gray-700 dark:bg-gray-800"
             >
               <Icon icon="mdi:bell-outline" class="text-xl" />
-              <span
-                class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500"
-              ></span>
+              <span class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500"></span>
             </button>
           </li>
         </ul>
@@ -57,11 +51,15 @@ const authStore = useAuthStore()
         <!-- User Area -->
         <div class="relative flex items-center gap-4">
           <div class="hidden text-right lg:block">
-            <span class="block text-sm font-medium text-gray-800 dark:text-white">{{ authStore.user?.name }}</span>
+            <span class="block text-sm font-medium text-gray-800 dark:text-white">{{
+              authStore.user?.name
+            }}</span>
             <span class="block text-xs font-medium text-gray-400">{{ authStore.user?.role }}</span>
           </div>
 
-          <span class="h-10 w-10 rounded-full bg-blue-500 text-white flex items-center justify-center text-xl font-bold">
+          <span
+            class="h-10 w-10 rounded-full bg-blue-500 text-white flex items-center justify-center text-xl font-bold"
+          >
             {{ authStore.user?.name?.charAt(0) }}
           </span>
         </div>

@@ -9,6 +9,7 @@ class ItemUpdateRequest extends FormRequest
     public function authorize(): bool
     {
         $item = $this->route('item');
+
         return $item ? ($this->user()?->can('update', $item) ?? false) : false;
     }
 
@@ -22,4 +23,3 @@ class ItemUpdateRequest extends FormRequest
         ];
     }
 }
-

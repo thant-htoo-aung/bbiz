@@ -6,4 +6,3 @@ export const CARS_ROUTE = {
 }
 
 export default [CARS_ROUTE]
-

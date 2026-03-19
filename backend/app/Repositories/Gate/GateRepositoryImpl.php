@@ -12,4 +12,3 @@ class GateRepositoryImpl extends BaseRepositoryImpl implements GateRepository
         parent::__construct($model);
     }
 }
-

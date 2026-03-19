@@ -9,6 +9,7 @@ class CarUpdateRequest extends FormRequest
     public function authorize(): bool
     {
         $car = $this->route('car');
+
         return $car ? ($this->user()?->can('update', $car) ?? false) : false;
     }
 
@@ -18,7 +19,7 @@ class CarUpdateRequest extends FormRequest
         $carId = $car?->id;
 
         return [
-            'plate_number' => ['sometimes', 'string', 'unique:cars,plate_number,' . $carId],
+            'plate_number' => ['sometimes', 'string', 'unique:cars,plate_number,'.$carId],
             'model' => ['sometimes', 'string'],
             'type' => ['nullable', 'string'],
             'color' => ['nullable', 'string'],
@@ -26,4 +27,3 @@ class CarUpdateRequest extends FormRequest
         ];
     }
 }
-

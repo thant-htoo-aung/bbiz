@@ -8,9 +8,7 @@ use Illuminate\Support\Collection;
 
 class GateService
 {
-    public function __construct(private readonly GateRepository $gateRepository)
-    {
-    }
+    public function __construct(private readonly GateRepository $gateRepository) {}
 
     public function all(): Collection
     {
@@ -32,4 +30,3 @@ class GateService
         $this->gateRepository->delete($gate);
     }
 }
-

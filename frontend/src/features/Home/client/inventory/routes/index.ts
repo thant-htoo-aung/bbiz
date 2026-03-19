@@ -6,4 +6,3 @@ export const INVENTORY_ROUTE = {
 }
 
 export default [INVENTORY_ROUTE]
-

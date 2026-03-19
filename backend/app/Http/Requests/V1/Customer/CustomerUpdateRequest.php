@@ -9,6 +9,7 @@ class CustomerUpdateRequest extends FormRequest
     public function authorize(): bool
     {
         $customer = $this->route('customer');
+
         return $customer ? ($this->user()?->can('update', $customer) ?? false) : false;
     }
 
@@ -19,10 +20,9 @@ class CustomerUpdateRequest extends FormRequest
 
         return [
             'name' => ['sometimes', 'string'],
-            'email' => ['nullable', 'email', 'unique:customers,email,' . $customerId],
+            'email' => ['nullable', 'email', 'unique:customers,email,'.$customerId],
             'phone' => ['nullable', 'string'],
             'address' => ['nullable', 'string'],
         ];
     }
 }
-

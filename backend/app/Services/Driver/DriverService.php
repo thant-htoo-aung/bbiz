@@ -8,9 +8,7 @@ use Illuminate\Support\Collection;
 
 class DriverService
 {
-    public function __construct(private readonly DriverRepository $driverRepository)
-    {
-    }
+    public function __construct(private readonly DriverRepository $driverRepository) {}
 
     public function all(): Collection
     {
@@ -32,4 +30,3 @@ class DriverService
         $this->driverRepository->delete($driver);
     }
 }
-

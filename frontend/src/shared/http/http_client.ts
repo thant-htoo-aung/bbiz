@@ -4,7 +4,7 @@ import type {
   AxiosInstance,
   InternalAxiosRequestConfig,
   AxiosRequestConfig,
-  AxiosError
+  AxiosError,
 } from 'axios'
 
 export class HttpClient {
@@ -15,8 +15,8 @@ export class HttpClient {
       baseURL: `${baseURL}/api/`,
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      }
+        Accept: 'application/json',
+      },
     })
 
     // Setup request interceptors
@@ -25,7 +25,7 @@ export class HttpClient {
     // Setup response interceptors
     this.axiosInstance.interceptors.response.use(
       this.responseInterceptor.bind(this),
-      this.responseErrorInterceptor.bind(this)
+      this.responseErrorInterceptor.bind(this),
     )
   }
 

@@ -12,4 +12,3 @@ class CarRepositoryImpl extends BaseRepositoryImpl implements CarRepository
         parent::__construct($model);
     }
 }
-

@@ -38,4 +38,3 @@ export const useGateStore = defineStore('gate', () => {
 
   return { gates, loading, error, fetchAll, create, update, remove }
 })
-

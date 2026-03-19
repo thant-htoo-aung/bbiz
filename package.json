@@ -1,0 +1,13 @@
+{
+  "name": "bbiz-tools",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "lefthook": "^2.1.4"
+  },
+  "scripts": {
+    "hooks:install": "lefthook install",
+    "hooks:run": "lefthook run pre-commit"
+  }
+}
+

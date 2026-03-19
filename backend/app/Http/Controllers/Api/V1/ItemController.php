@@ -25,6 +25,7 @@ class ItemController extends Controller
     public function store(ItemStoreRequest $request): ItemResource
     {
         $item = $this->itemService->create($request->validated());
+
         return new ItemResource($item);
     }
 
@@ -36,13 +37,14 @@ class ItemController extends Controller
     public function update(ItemUpdateRequest $request, Item $item): ItemResource
     {
         $item = $this->itemService->update($item, $request->validated());
+
         return new ItemResource($item);
     }
 
     public function destroy(Item $item)
     {
         $this->itemService->delete($item);
+
         return response()->noContent();
     }
 }
-

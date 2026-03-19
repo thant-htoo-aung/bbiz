@@ -19,4 +19,3 @@ class GateResource extends JsonResource
         ];
     }
 }
-

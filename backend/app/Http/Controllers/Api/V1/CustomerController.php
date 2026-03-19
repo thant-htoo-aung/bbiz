@@ -25,6 +25,7 @@ class CustomerController extends Controller
     public function store(CustomerStoreRequest $request): CustomerResource
     {
         $customer = $this->customerService->create($request->validated());
+
         return new CustomerResource($customer);
     }
 
@@ -36,13 +37,14 @@ class CustomerController extends Controller
     public function update(CustomerUpdateRequest $request, Customer $customer): CustomerResource
     {
         $customer = $this->customerService->update($customer, $request->validated());
+
         return new CustomerResource($customer);
     }
 
     public function destroy(Customer $customer)
     {
         $this->customerService->delete($customer);
+
         return response()->noContent();
     }
 }
-

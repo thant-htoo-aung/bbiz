@@ -35,4 +35,3 @@ import { Icon } from '@iconify/vue'
     </div>
   </div>
 </template>
-

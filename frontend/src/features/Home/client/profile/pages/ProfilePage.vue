@@ -50,4 +50,3 @@ const { user } = storeToRefs(authStore)
     </div>
   </div>
 </template>
-

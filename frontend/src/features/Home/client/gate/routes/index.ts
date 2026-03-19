@@ -6,4 +6,3 @@ export const GATES_ROUTE = {
 }
 
 export default [GATES_ROUTE]
-

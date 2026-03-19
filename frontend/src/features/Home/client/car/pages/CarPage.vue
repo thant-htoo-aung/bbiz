@@ -114,7 +114,10 @@ onMounted(() => carStore.fetchAll())
           >
             Cancel
           </button>
-          <button type="submit" class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+          <button
+            type="submit"
+            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          >
             Save
           </button>
         </div>
@@ -125,11 +128,31 @@ onMounted(() => carStore.fetchAll())
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Plate</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Model</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Plate
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Model
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Type
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Status
+            </th>
+            <th
+              class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -142,7 +165,11 @@ onMounted(() => carStore.fetchAll())
             <td class="px-6 py-4 whitespace-nowrap">{{ car.type }} ({{ car.color }})</td>
             <td class="px-6 py-4 whitespace-nowrap">
               <span
-                :class="car.status === 'available' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
+                :class="
+                  car.status === 'available'
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-red-100 text-red-800'
+                "
                 class="rounded-full px-2 text-xs font-semibold leading-5"
               >
                 {{ car.status }}
@@ -162,4 +189,3 @@ onMounted(() => carStore.fetchAll())
     </div>
   </div>
 </template>
-

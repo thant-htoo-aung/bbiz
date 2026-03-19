@@ -6,4 +6,3 @@ export const LOGIN_ROUTE = {
 }
 
 export default [LOGIN_ROUTE]
-

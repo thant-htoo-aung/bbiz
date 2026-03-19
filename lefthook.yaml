@@ -3,14 +3,13 @@ pre-commit:
   commands:
     prettier:
       run: |
-        docker-compose exec app sh -c "cd /var/www/frontend && npm run format"
+        docker-compose exec -T app sh -c "cd /var/www/frontend && npm install && npm run format"
     frontend-type-check:
       run: |
-        docker-compose exec -T app sh -c "cd /var/www/frontend && npm run type-check"
+        docker-compose exec -T app sh -c "cd /var/www/frontend && npm install && npm run type-check"
     lint:
       run: |
-        docker-compose exec app sh -c "cd /var/www/frontend && npm run lint"
+        docker-compose exec -T app sh -c "cd /var/www/frontend && npm install && npm run lint"
     backend-pint:
       run: |
-        docker-compose exec -T app sh -c "cd /var/www/backend && ./vendor/bin/pint"
-
+        docker-compose exec -T app sh -c "cd /var/www/backend && composer install --no-interaction && ./vendor/bin/pint"

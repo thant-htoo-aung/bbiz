@@ -38,4 +38,3 @@ export const useCustomerStore = defineStore('customer', () => {
 
   return { customers, loading, error, fetchAll, create, update, remove }
 })
-

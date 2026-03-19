@@ -7,9 +7,7 @@ use Illuminate\Support\Collection;
 
 abstract class BaseRepositoryImpl implements BaseRepository
 {
-    public function __construct(protected Model $model)
-    {
-    }
+    public function __construct(protected Model $model) {}
 
     public function all(): Collection
     {
@@ -29,6 +27,7 @@ abstract class BaseRepositoryImpl implements BaseRepository
     public function update(Model $model, array $data): Model
     {
         $model->update($data);
+
         return $model->refresh();
     }
 
@@ -37,4 +36,3 @@ abstract class BaseRepositoryImpl implements BaseRepository
         $model->delete();
     }
 }
-

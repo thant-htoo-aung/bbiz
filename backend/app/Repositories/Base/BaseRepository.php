@@ -17,4 +17,3 @@ interface BaseRepository
 
     public function delete(Model $model): void;
 }
-

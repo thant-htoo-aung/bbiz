@@ -34,17 +34,19 @@ class DriverController extends Controller
         $validated = $request->validate([
             'name' => 'string',
             'phone' => 'nullable|string',
-            'license_number' => 'string|unique:drivers,license_number,' . $driver->id,
+            'license_number' => 'string|unique:drivers,license_number,'.$driver->id,
             'status' => 'string',
         ]);
 
         $driver->update($validated);
+
         return $driver;
     }
 
     public function destroy(Driver $driver)
     {
         $driver->delete();
+
         return response()->noContent();
     }
 }

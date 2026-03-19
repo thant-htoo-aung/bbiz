@@ -38,4 +38,3 @@ export const useCarStore = defineStore('car', () => {
 
   return { cars, loading, error, fetchAll, create, update, remove }
 })
-

@@ -11,9 +11,7 @@ const router = useRouter()
 
 const isSystemAdmin = computed(() => authStore.user?.role === 'System Admin')
 
-const menuItems = [
-  { name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/' },
-]
+const menuItems = [{ name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/' }]
 
 const managementItems = [
   { name: 'Gates', icon: 'mdi:gate', route: '/gates' },
@@ -23,9 +21,7 @@ const managementItems = [
   { name: 'Inventory', icon: 'mdi:package-variant-closed', route: '/inventory' },
 ]
 
-const adminItems = [
-  { name: 'Admin Portal', icon: 'mdi:shield-crown-outline', route: '/admin' },
-]
+const adminItems = [{ name: 'Admin Portal', icon: 'mdi:shield-crown-outline', route: '/admin' }]
 
 async function logout() {
   await authStore.logout()
@@ -40,7 +36,7 @@ async function logout() {
       'translate-x-0': sidebarStore.isSidebarOpen,
       '-translate-x-full': !sidebarStore.isSidebarOpen,
       'w-64': !sidebarStore.isCollapsed,
-      'w-20': sidebarStore.isCollapsed
+      'w-20': sidebarStore.isCollapsed,
     }"
   >
     <!-- SIDEBAR HEADER -->
@@ -50,10 +46,7 @@ async function logout() {
         <span v-if="!sidebarStore.isCollapsed" class="text-xl font-bold">BBIZ</span>
       </router-link>
 
-      <button
-        class="block md:hidden"
-        @click="sidebarStore.isSidebarOpen = false"
-      >
+      <button class="block md:hidden" @click="sidebarStore.isSidebarOpen = false">
         <Icon icon="mdi:close" class="text-2xl" />
       </button>
     </div>
@@ -62,7 +55,10 @@ async function logout() {
     <div class="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear h-full">
       <nav class="mt-5 px-4 py-4 lg:mt-9 lg:px-6">
         <div>
-          <h3 class="mb-4 ml-4 text-sm font-semibold text-gray-400" v-if="!sidebarStore.isCollapsed">
+          <h3
+            class="mb-4 ml-4 text-sm font-semibold text-gray-400"
+            v-if="!sidebarStore.isCollapsed"
+          >
             MENU
           </h3>
 
@@ -85,7 +81,10 @@ async function logout() {
         </div>
 
         <div>
-          <h3 class="mb-4 ml-4 text-sm font-semibold text-gray-400" v-if="!sidebarStore.isCollapsed">
+          <h3
+            class="mb-4 ml-4 text-sm font-semibold text-gray-400"
+            v-if="!sidebarStore.isCollapsed"
+          >
             MANAGEMENT
           </h3>
 
@@ -108,7 +107,10 @@ async function logout() {
         </div>
 
         <div v-if="isSystemAdmin">
-          <h3 class="mb-4 ml-4 text-sm font-semibold text-gray-400" v-if="!sidebarStore.isCollapsed">
+          <h3
+            class="mb-4 ml-4 text-sm font-semibold text-gray-400"
+            v-if="!sidebarStore.isCollapsed"
+          >
             ADMIN
           </h3>
 
@@ -131,7 +133,10 @@ async function logout() {
         </div>
 
         <div class="mt-auto">
-          <h3 class="mb-4 ml-4 text-sm font-semibold text-gray-400" v-if="!sidebarStore.isCollapsed">
+          <h3
+            class="mb-4 ml-4 text-sm font-semibold text-gray-400"
+            v-if="!sidebarStore.isCollapsed"
+          >
             ACCOUNT
           </h3>
           <ul class="mb-6 flex flex-col gap-1.5">

@@ -13,7 +13,9 @@ const { user } = storeToRefs(authStore)
 
     <div class="rounded-lg bg-white p-8 shadow-sm">
       <div class="flex flex-col items-center mb-8">
-        <div class="h-24 w-24 rounded-full bg-blue-500 text-white flex items-center justify-center text-4xl font-bold mb-4 shadow-md">
+        <div
+          class="h-24 w-24 rounded-full bg-blue-500 text-white flex items-center justify-center text-4xl font-bold mb-4 shadow-md"
+        >
           {{ user?.name?.charAt(0) }}
         </div>
         <h2 class="text-2xl font-bold text-gray-800">{{ user?.name }}</h2>
@@ -47,7 +49,9 @@ const { user } = storeToRefs(authStore)
       </div>
 
       <div class="mt-8 pt-6 border-t border-gray-100 flex justify-center">
-        <button class="flex items-center gap-2 rounded-md border border-gray-300 px-6 py-2 text-gray-700 hover:bg-gray-50 font-medium">
+        <button
+          class="flex items-center gap-2 rounded-md border border-gray-300 px-6 py-2 text-gray-700 hover:bg-gray-50 font-medium"
+        >
           <Icon icon="mdi:pencil" />
           Edit Profile
         </button>

@@ -25,4 +25,3 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(ItemRepository::class, ItemRepositoryImpl::class);
     }
 }
-

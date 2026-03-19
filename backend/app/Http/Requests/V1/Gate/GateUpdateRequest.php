@@ -9,6 +9,7 @@ class GateUpdateRequest extends FormRequest
     public function authorize(): bool
     {
         $gate = $this->route('gate');
+
         return $gate ? ($this->user()?->can('update', $gate) ?? false) : false;
     }
 
@@ -21,4 +22,3 @@ class GateUpdateRequest extends FormRequest
         ];
     }
 }
-

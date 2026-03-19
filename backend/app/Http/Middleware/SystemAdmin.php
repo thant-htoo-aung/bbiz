@@ -11,11 +11,10 @@ class SystemAdmin
     {
         $user = $request->user();
 
-        if (!$user || $user->role !== 'System Admin') {
+        if (! $user || $user->role !== 'System Admin') {
             return response()->json(['message' => 'Forbidden.'], 403);
         }
 
         return $next($request);
     }
 }
-

@@ -12,4 +12,3 @@ class CustomerRepositoryImpl extends BaseRepositoryImpl implements CustomerRepos
         parent::__construct($model);
     }
 }
-

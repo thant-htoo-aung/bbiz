@@ -21,4 +21,3 @@ class GateStoreRequest extends FormRequest
         ];
     }
 }
-

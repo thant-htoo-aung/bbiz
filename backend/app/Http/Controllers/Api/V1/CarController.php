@@ -25,6 +25,7 @@ class CarController extends Controller
     public function store(CarStoreRequest $request): CarResource
     {
         $car = $this->carService->create($request->validated());
+
         return new CarResource($car);
     }
 
@@ -36,13 +37,14 @@ class CarController extends Controller
     public function update(CarUpdateRequest $request, Car $car): CarResource
     {
         $car = $this->carService->update($car, $request->validated());
+
         return new CarResource($car);
     }
 
     public function destroy(Car $car)
     {
         $this->carService->delete($car);
+
         return response()->noContent();
     }
 }
-

@@ -8,9 +8,7 @@ use Illuminate\Support\Collection;
 
 class ItemService
 {
-    public function __construct(private readonly ItemRepository $itemRepository)
-    {
-    }
+    public function __construct(private readonly ItemRepository $itemRepository) {}
 
     public function all(): Collection
     {
@@ -32,4 +30,3 @@ class ItemService
         $this->itemRepository->delete($item);
     }
 }
-

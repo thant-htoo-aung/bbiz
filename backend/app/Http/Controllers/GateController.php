@@ -37,12 +37,14 @@ class GateController extends Controller
         ]);
 
         $gate->update($validated);
+
         return $gate;
     }
 
     public function destroy(Gate $gate)
     {
         $gate->delete();
+
         return response()->noContent();
     }
 }

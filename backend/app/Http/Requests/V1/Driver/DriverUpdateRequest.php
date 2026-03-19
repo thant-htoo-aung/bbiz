@@ -9,6 +9,7 @@ class DriverUpdateRequest extends FormRequest
     public function authorize(): bool
     {
         $driver = $this->route('driver');
+
         return $driver ? ($this->user()?->can('update', $driver) ?? false) : false;
     }
 
@@ -20,9 +21,8 @@ class DriverUpdateRequest extends FormRequest
         return [
             'name' => ['sometimes', 'string'],
             'phone' => ['nullable', 'string'],
-            'license_number' => ['sometimes', 'string', 'unique:drivers,license_number,' . $driverId],
+            'license_number' => ['sometimes', 'string', 'unique:drivers,license_number,'.$driverId],
             'status' => ['sometimes', 'string'],
         ];
     }
 }
-

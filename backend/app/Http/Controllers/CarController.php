@@ -33,7 +33,7 @@ class CarController extends Controller
     public function update(Request $request, Car $car)
     {
         $validated = $request->validate([
-            'plate_number' => 'string|unique:cars,plate_number,' . $car->id,
+            'plate_number' => 'string|unique:cars,plate_number,'.$car->id,
             'model' => 'string',
             'type' => 'nullable|string',
             'color' => 'nullable|string',
@@ -41,12 +41,14 @@ class CarController extends Controller
         ]);
 
         $car->update($validated);
+
         return $car;
     }
 
     public function destroy(Car $car)
     {
         $car->delete();
+
         return response()->noContent();
     }
 }

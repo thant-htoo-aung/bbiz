@@ -20,4 +20,3 @@ class CustomerResource extends JsonResource
         ];
     }
 }
-

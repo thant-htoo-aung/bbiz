@@ -10,7 +10,7 @@ const editingId = ref<number | null>(null)
 const form = ref({
   name: '',
   location: '',
-  status: 'active'
+  status: 'active',
 })
 
 async function fetchGates() {
@@ -74,22 +74,43 @@ onMounted(fetchGates)
       <form @submit.prevent="saveGate" class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div>
           <label class="block text-sm font-medium text-gray-700">Gate Name</label>
-          <input v-model="form.name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+          <input
+            v-model="form.name"
+            required
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          />
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700">Location</label>
-          <input v-model="form.location" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+          <input
+            v-model="form.location"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          />
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700">Status</label>
-          <select v-model="form.status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+          <select
+            v-model="form.status"
+            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+          >
             <option value="active">Active</option>
             <option value="inactive">Inactive</option>
           </select>
         </div>
         <div class="md:col-span-2 flex justify-end gap-2">
-          <button type="button" @click="cancelForm" class="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50">Cancel</button>
-          <button type="submit" class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Save</button>
+          <button
+            type="button"
+            @click="cancelForm"
+            class="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          >
+            Save
+          </button>
         </div>
       </form>
     </div>
@@ -99,10 +120,26 @@ onMounted(fetchGates)
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Location</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Name
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Location
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Status
+            </th>
+            <th
+              class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -110,13 +147,24 @@ onMounted(fetchGates)
             <td class="px-6 py-4 whitespace-nowrap">{{ gate.name }}</td>
             <td class="px-6 py-4 whitespace-nowrap">{{ gate.location }}</td>
             <td class="px-6 py-4 whitespace-nowrap">
-              <span :class="gate.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'" class="rounded-full px-2 text-xs font-semibold leading-5">
+              <span
+                :class="
+                  gate.status === 'active'
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-red-100 text-red-800'
+                "
+                class="rounded-full px-2 text-xs font-semibold leading-5"
+              >
                 {{ gate.status }}
               </span>
             </td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <button @click="editGate(gate)" class="text-blue-600 hover:text-blue-900"><Icon icon="mdi:pencil" /></button>
-              <button @click="deleteGate(gate.id)" class="text-red-600 hover:text-red-900"><Icon icon="mdi:delete" /></button>
+              <button @click="editGate(gate)" class="text-blue-600 hover:text-blue-900">
+                <Icon icon="mdi:pencil" />
+              </button>
+              <button @click="deleteGate(gate.id)" class="text-red-600 hover:text-red-900">
+                <Icon icon="mdi:delete" />
+              </button>
             </td>
           </tr>
         </tbody>

@@ -14,4 +14,3 @@ class CustomerCollection extends ResourceCollection
         ];
     }
 }
-

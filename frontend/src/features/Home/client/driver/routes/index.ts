@@ -6,4 +6,3 @@ export const DRIVERS_ROUTE = {
 }
 
 export default [DRIVERS_ROUTE]
-

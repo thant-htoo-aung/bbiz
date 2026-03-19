@@ -38,4 +38,3 @@ export const useDriverStore = defineStore('driver', () => {
 
   return { drivers, loading, error, fetchAll, create, update, remove }
 })
-

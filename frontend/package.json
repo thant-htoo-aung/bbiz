@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "format": "prettier --write src/",
+    "lint": "eslint src --ext .vue,.js,.ts,.tsx --fix",
     "type-check": "vue-tsc -b --force",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview"
@@ -19,11 +21,17 @@
     "vue-router": "^4.2.5"
   },
   "devDependencies": {
+    "@rushstack/eslint-patch": "^1.12.0",
     "@types/node": "^24.12.0",
+    "@vue/eslint-config-prettier": "^8.0.0",
+    "@vue/eslint-config-typescript": "^12.0.0",
     "@vitejs/plugin-vue": "^6.0.5",
     "@vue/tsconfig": "^0.9.0",
     "autoprefixer": "^10.4.27",
+    "eslint": "^8.57.1",
+    "eslint-plugin-vue": "^9.33.0",
     "postcss": "^8.5.8",
+    "prettier": "^3.6.2",
     "tailwindcss": "^4.2.2",
     "typescript": "~5.9.3",
     "vite": "^8.0.0",

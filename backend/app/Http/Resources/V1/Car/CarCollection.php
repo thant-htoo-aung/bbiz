@@ -14,4 +14,3 @@ class CarCollection extends ResourceCollection
         ];
     }
 }
-

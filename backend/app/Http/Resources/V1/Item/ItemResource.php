@@ -20,4 +20,3 @@ class ItemResource extends JsonResource
         ];
     }
 }
-

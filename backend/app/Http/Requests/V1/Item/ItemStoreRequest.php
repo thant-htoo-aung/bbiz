@@ -22,4 +22,3 @@ class ItemStoreRequest extends FormRequest
         ];
     }
 }
-

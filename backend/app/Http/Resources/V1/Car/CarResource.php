@@ -21,4 +21,3 @@ class CarResource extends JsonResource
         ];
     }
 }
-

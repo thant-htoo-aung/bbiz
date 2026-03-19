@@ -5,4 +5,3 @@ import Dashboard from '@/views/Dashboard.vue'
 <template>
   <Dashboard />
 </template>
-

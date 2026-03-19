@@ -6,4 +6,3 @@ export const DASHBOARD_ROUTE = {
 }
 
 export default [DASHBOARD_ROUTE]
-

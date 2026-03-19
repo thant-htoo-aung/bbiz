@@ -12,4 +12,3 @@ Route::apiResource('cars', CarController::class)->except(['create', 'edit']);
 Route::apiResource('drivers', DriverController::class)->except(['create', 'edit']);
 Route::apiResource('customers', CustomerController::class)->except(['create', 'edit']);
 Route::apiResource('items', ItemController::class)->except(['create', 'edit']);
-

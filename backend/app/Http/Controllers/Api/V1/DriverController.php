@@ -25,6 +25,7 @@ class DriverController extends Controller
     public function store(DriverStoreRequest $request): DriverResource
     {
         $driver = $this->driverService->create($request->validated());
+
         return new DriverResource($driver);
     }
 
@@ -36,13 +37,14 @@ class DriverController extends Controller
     public function update(DriverUpdateRequest $request, Driver $driver): DriverResource
     {
         $driver = $this->driverService->update($driver, $request->validated());
+
         return new DriverResource($driver);
     }
 
     public function destroy(Driver $driver)
     {
         $this->driverService->delete($driver);
+
         return response()->noContent();
     }
 }
-

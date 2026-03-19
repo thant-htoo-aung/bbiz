@@ -39,12 +39,14 @@ class ItemController extends Controller
         ]);
 
         $item->update($validated);
+
         return $item;
     }
 
     public function destroy(Item $item)
     {
         $item->delete();
+
         return response()->noContent();
     }
 }

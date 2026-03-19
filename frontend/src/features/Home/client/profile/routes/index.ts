@@ -6,4 +6,3 @@ export const PROFILE_ROUTE = {
 }
 
 export default [PROFILE_ROUTE]
-

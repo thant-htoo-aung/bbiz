@@ -33,18 +33,20 @@ class CustomerController extends Controller
     {
         $validated = $request->validate([
             'name' => 'string',
-            'email' => 'nullable|email|unique:customers,email,' . $customer->id,
+            'email' => 'nullable|email|unique:customers,email,'.$customer->id,
             'phone' => 'nullable|string',
             'address' => 'nullable|string',
         ]);
 
         $customer->update($validated);
+
         return $customer;
     }
 
     public function destroy(Customer $customer)
     {
         $customer->delete();
+
         return response()->noContent();
     }
 }

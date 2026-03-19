@@ -18,4 +18,3 @@ import SidebarArea from '@/shared/components/Sidebar/SidebarArea.vue'
     </div>
   </div>
 </template>
-

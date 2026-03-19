@@ -12,4 +12,3 @@ class DriverRepositoryImpl extends BaseRepositoryImpl implements DriverRepositor
         parent::__construct($model);
     }
 }
-

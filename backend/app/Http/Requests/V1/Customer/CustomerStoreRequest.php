@@ -22,4 +22,3 @@ class CustomerStoreRequest extends FormRequest
         ];
     }
 }
-

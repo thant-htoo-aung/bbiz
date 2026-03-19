@@ -6,4 +6,3 @@ export const CUSTOMERS_ROUTE = {
 }
 
 export default [CUSTOMERS_ROUTE]
-

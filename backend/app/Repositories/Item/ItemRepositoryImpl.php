@@ -12,4 +12,3 @@ class ItemRepositoryImpl extends BaseRepositoryImpl implements ItemRepository
         parent::__construct($model);
     }
 }
-

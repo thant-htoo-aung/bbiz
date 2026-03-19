@@ -4,7 +4,4 @@ namespace App\Repositories\Driver;
 
 use App\Repositories\Base\BaseRepository;
 
-interface DriverRepository extends BaseRepository
-{
-}
-
+interface DriverRepository extends BaseRepository {}

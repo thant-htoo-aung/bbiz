@@ -22,4 +22,3 @@ class DriverStoreRequest extends FormRequest
         ];
     }
 }
-

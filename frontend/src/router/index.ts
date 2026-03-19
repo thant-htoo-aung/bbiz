@@ -5,10 +5,7 @@ import homeRoutes from '../features/Home/routes'
 
 const router = createRouter({
   history: createWebHistory(),
-  routes: [
-    ...authRoutes,
-    ...homeRoutes,
-  ]
+  routes: [...authRoutes, ...homeRoutes],
 })
 
 router.beforeEach(async (to, _from, next) => {

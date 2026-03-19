@@ -63,7 +63,10 @@ onMounted(() => customerStore.fetchAll())
 
     <div v-if="showForm" class="rounded-lg bg-white p-6 shadow-sm">
       <h2 class="mb-4 text-xl font-semibold">{{ editingId ? 'Edit' : 'Add' }} Customer</h2>
-      <form @submit.prevent="saveCustomer" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <form
+        @submit.prevent="saveCustomer"
+        class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+      >
         <div>
           <label class="block text-sm font-medium text-gray-700">Name</label>
           <input
@@ -102,7 +105,10 @@ onMounted(() => customerStore.fetchAll())
           >
             Cancel
           </button>
-          <button type="submit" class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
+          <button
+            type="submit"
+            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          >
             Save
           </button>
         </div>
@@ -113,10 +119,26 @@ onMounted(() => customerStore.fetchAll())
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
-            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Name
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Email
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Phone
+            </th>
+            <th
+              class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -141,4 +163,3 @@ onMounted(() => customerStore.fetchAll())
     </div>
   </div>
 </template>
-

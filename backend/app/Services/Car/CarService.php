@@ -8,9 +8,7 @@ use Illuminate\Support\Collection;
 
 class CarService
 {
-    public function __construct(private readonly CarRepository $carRepository)
-    {
-    }
+    public function __construct(private readonly CarRepository $carRepository) {}
 
     public function all(): Collection
     {
@@ -32,4 +30,3 @@ class CarService
         $this->carRepository->delete($car);
     }
 }
-

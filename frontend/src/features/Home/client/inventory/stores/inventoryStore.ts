@@ -38,4 +38,3 @@ export const useInventoryStore = defineStore('inventory', () => {
 
   return { items, loading, error, fetchAll, create, update, remove }
 })
-

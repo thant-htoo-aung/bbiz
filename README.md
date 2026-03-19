@@ -72,14 +72,14 @@ Default user created during seeding:
 
 This repo uses Lefthook to run frontend and backend checks on `pre-commit` (inside the `app` container).
 
-1. Install Lefthook (macOS):
+1. Install Lefthook (recommended):
    ```bash
-   brew install lefthook
+   npm install
    ```
 
 2. Install hooks:
    ```bash
-   lefthook install
+   npx lefthook install
    ```
 
 Config lives in `lefthook.yaml`.
