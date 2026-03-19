@@ -1,46 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useGateStore } from '../stores/gateStore'
 import { Icon } from '@iconify/vue'
-import type { Gate } from '../models/gate'
+import { useGateStore } from '../stores/gateStore'
 
 const gateStore = useGateStore()
 const { gates, loading } = storeToRefs(gateStore)
-
-const showForm = ref(false)
-const editingId = ref<number | null>(null)
-const form = ref<Partial<Gate>>({
-  name: '',
-  location: '',
-  status: 'active',
-})
-
-async function saveGate() {
-  if (editingId.value) {
-    await gateStore.update(editingId.value, form.value)
-  } else {
-    await gateStore.create(form.value)
-  }
-  cancelForm()
-}
-
-function editGate(gate: Gate) {
-  editingId.value = gate.id
-  form.value = { ...gate }
-  showForm.value = true
-}
 
 async function deleteGate(id: number) {
   if (confirm('Are you sure?')) {
     await gateStore.remove(id)
   }
-}
-
-function cancelForm() {
-  showForm.value = false
-  editingId.value = null
-  form.value = { name: '', location: '', status: 'active' }
 }
 
 onMounted(() => gateStore.fetchAll())
@@ -49,61 +19,14 @@ onMounted(() => gateStore.fetchAll())
 <template>
   <div class="space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">Gate Management</h1>
-      <button
-        v-if="!showForm"
-        @click="showForm = true"
+      <h1 class="text-2xl font-bold">Gates</h1>
+      <router-link
+        to="/gates/add"
         class="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
       >
         <Icon icon="mdi:plus" />
         Add Gate
-      </button>
-    </div>
-
-    <div v-if="showForm" class="rounded-lg bg-white p-6 shadow-sm">
-      <h2 class="mb-4 text-xl font-semibold">{{ editingId ? 'Edit' : 'Add' }} Gate</h2>
-      <form @submit.prevent="saveGate" class="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Gate Name</label>
-          <input
-            v-model="form.name"
-            required
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Location</label>
-          <input
-            v-model="form.location"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Status</label>
-          <select
-            v-model="form.status"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          >
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-          </select>
-        </div>
-        <div class="md:col-span-2 flex justify-end gap-2">
-          <button
-            type="button"
-            @click="cancelForm"
-            class="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Save
-          </button>
-        </div>
-      </form>
+      </router-link>
     </div>
 
     <div class="rounded-lg bg-white shadow-sm overflow-hidden">
@@ -152,13 +75,19 @@ onMounted(() => gateStore.fetchAll())
               </span>
             </td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <button @click="editGate(gate)" class="text-blue-600 hover:text-blue-900">
-                <Icon icon="mdi:pencil" />
-              </button>
+              <router-link
+                :to="`/gates/${gate.id}`"
+                class="text-blue-600 hover:text-blue-900 inline-flex"
+              >
+                <Icon icon="mdi:eye" />
+              </router-link>
               <button @click="deleteGate(gate.id)" class="text-red-600 hover:text-red-900">
                 <Icon icon="mdi:delete" />
               </button>
             </td>
+          </tr>
+          <tr v-if="!loading && gates.length === 0">
+            <td class="px-6 py-4" colspan="4">No gates found.</td>
           </tr>
         </tbody>
       </table>

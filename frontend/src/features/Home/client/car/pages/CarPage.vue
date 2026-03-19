@@ -1,48 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCarStore } from '../stores/carStore'
 import { Icon } from '@iconify/vue'
-import type { Car } from '../models/car'
 
 const carStore = useCarStore()
 const { cars, loading } = storeToRefs(carStore)
-
-const showForm = ref(false)
-const editingId = ref<number | null>(null)
-const form = ref<Partial<Car>>({
-  plate_number: '',
-  model: '',
-  type: '',
-  color: '',
-  status: 'available',
-})
-
-async function saveCar() {
-  if (editingId.value) {
-    await carStore.update(editingId.value, form.value)
-  } else {
-    await carStore.create(form.value)
-  }
-  cancelForm()
-}
-
-function editCar(car: Car) {
-  editingId.value = car.id
-  form.value = { ...car }
-  showForm.value = true
-}
 
 async function deleteCar(id: number) {
   if (confirm('Are you sure?')) {
     await carStore.remove(id)
   }
-}
-
-function cancelForm() {
-  showForm.value = false
-  editingId.value = null
-  form.value = { plate_number: '', model: '', type: '', color: '', status: 'available' }
 }
 
 onMounted(() => carStore.fetchAll())
@@ -51,77 +19,14 @@ onMounted(() => carStore.fetchAll())
 <template>
   <div class="space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">Car Management</h1>
-      <button
-        v-if="!showForm"
-        @click="showForm = true"
+      <h1 class="text-2xl font-bold">Cars</h1>
+      <router-link
+        to="/cars/add"
         class="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
       >
         <Icon icon="mdi:plus" />
         Add Car
-      </button>
-    </div>
-
-    <div v-if="showForm" class="rounded-lg bg-white p-6 shadow-sm">
-      <h2 class="mb-4 text-xl font-semibold">{{ editingId ? 'Edit' : 'Add' }} Car</h2>
-      <form @submit.prevent="saveCar" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Plate Number</label>
-          <input
-            v-model="form.plate_number"
-            required
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Model</label>
-          <input
-            v-model="form.model"
-            required
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Type</label>
-          <input
-            v-model="form.type"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Color</label>
-          <input
-            v-model="form.color"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Status</label>
-          <select
-            v-model="form.status"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          >
-            <option value="available">Available</option>
-            <option value="in-use">In Use</option>
-            <option value="maintenance">Maintenance</option>
-          </select>
-        </div>
-        <div class="md:col-span-2 lg:col-span-3 flex justify-end gap-2">
-          <button
-            type="button"
-            @click="cancelForm"
-            class="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Save
-          </button>
-        </div>
-      </form>
+      </router-link>
     </div>
 
     <div class="rounded-lg bg-white shadow-sm overflow-hidden">
@@ -176,13 +81,19 @@ onMounted(() => carStore.fetchAll())
               </span>
             </td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <button @click="editCar(car)" class="text-blue-600 hover:text-blue-900">
-                <Icon icon="mdi:pencil" />
-              </button>
+              <router-link
+                :to="`/cars/${car.id}`"
+                class="text-blue-600 hover:text-blue-900 inline-flex"
+              >
+                <Icon icon="mdi:eye" />
+              </router-link>
               <button @click="deleteCar(car.id)" class="text-red-600 hover:text-red-900">
                 <Icon icon="mdi:delete" />
               </button>
             </td>
+          </tr>
+          <tr v-if="!loading && cars.length === 0">
+            <td class="px-6 py-4" colspan="5">No cars found.</td>
           </tr>
         </tbody>
       </table>

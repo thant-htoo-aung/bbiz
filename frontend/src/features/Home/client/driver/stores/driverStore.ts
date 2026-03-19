@@ -5,6 +5,7 @@ import { driverService } from '../services/driver.service'
 
 export const useDriverStore = defineStore('driver', () => {
   const drivers = ref<Driver[]>([])
+  const driver = ref<Driver | null>(null)
   const loading = ref(false)
   const error = ref<string | null>(null)
 
@@ -36,5 +37,18 @@ export const useDriverStore = defineStore('driver', () => {
     await fetchAll()
   }
 
-  return { drivers, loading, error, fetchAll, create, update, remove }
+  async function fetchById(id: number) {
+    loading.value = true
+    error.value = null
+    try {
+      driver.value = await driverService.getById(id)
+    } catch (e: any) {
+      error.value = e?.message ?? 'Failed to load driver'
+      throw e
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return { drivers, driver, loading, error, fetchAll, fetchById, create, update, remove }
 })

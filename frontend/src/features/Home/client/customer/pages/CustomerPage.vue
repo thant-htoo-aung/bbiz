@@ -1,47 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCustomerStore } from '../stores/customerStore'
 import { Icon } from '@iconify/vue'
-import type { Customer } from '../models/customer'
 
 const customerStore = useCustomerStore()
 const { customers, loading } = storeToRefs(customerStore)
-
-const showForm = ref(false)
-const editingId = ref<number | null>(null)
-const form = ref<Partial<Customer>>({
-  name: '',
-  email: '',
-  phone: '',
-  address: '',
-})
-
-async function saveCustomer() {
-  if (editingId.value) {
-    await customerStore.update(editingId.value, form.value)
-  } else {
-    await customerStore.create(form.value)
-  }
-  cancelForm()
-}
-
-function editCustomer(customer: Customer) {
-  editingId.value = customer.id
-  form.value = { ...customer }
-  showForm.value = true
-}
 
 async function deleteCustomer(id: number) {
   if (confirm('Are you sure?')) {
     await customerStore.remove(id)
   }
-}
-
-function cancelForm() {
-  showForm.value = false
-  editingId.value = null
-  form.value = { name: '', email: '', phone: '', address: '' }
 }
 
 onMounted(() => customerStore.fetchAll())
@@ -50,69 +19,14 @@ onMounted(() => customerStore.fetchAll())
 <template>
   <div class="space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">Customer Management</h1>
-      <button
-        v-if="!showForm"
-        @click="showForm = true"
+      <h1 class="text-2xl font-bold">Customers</h1>
+      <router-link
+        to="/customers/add"
         class="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
       >
         <Icon icon="mdi:plus" />
         Add Customer
-      </button>
-    </div>
-
-    <div v-if="showForm" class="rounded-lg bg-white p-6 shadow-sm">
-      <h2 class="mb-4 text-xl font-semibold">{{ editingId ? 'Edit' : 'Add' }} Customer</h2>
-      <form
-        @submit.prevent="saveCustomer"
-        class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
-      >
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Name</label>
-          <input
-            v-model="form.name"
-            required
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Email</label>
-          <input
-            v-model="form.email"
-            type="email"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Phone</label>
-          <input
-            v-model="form.phone"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div class="md:col-span-2 lg:col-span-3">
-          <label class="block text-sm font-medium text-gray-700">Address</label>
-          <textarea
-            v-model="form.address"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          ></textarea>
-        </div>
-        <div class="md:col-span-2 lg:col-span-3 flex justify-end gap-2">
-          <button
-            type="button"
-            @click="cancelForm"
-            class="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Save
-          </button>
-        </div>
-      </form>
+      </router-link>
     </div>
 
     <div class="rounded-lg bg-white shadow-sm overflow-hidden">
@@ -150,13 +64,19 @@ onMounted(() => customerStore.fetchAll())
             <td class="px-6 py-4 whitespace-nowrap">{{ customer.email }}</td>
             <td class="px-6 py-4 whitespace-nowrap">{{ customer.phone }}</td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <button @click="editCustomer(customer)" class="text-blue-600 hover:text-blue-900">
-                <Icon icon="mdi:pencil" />
-              </button>
+              <router-link
+                :to="`/customers/${customer.id}`"
+                class="text-blue-600 hover:text-blue-900 inline-flex"
+              >
+                <Icon icon="mdi:eye" />
+              </router-link>
               <button @click="deleteCustomer(customer.id)" class="text-red-600 hover:text-red-900">
                 <Icon icon="mdi:delete" />
               </button>
             </td>
+          </tr>
+          <tr v-if="!loading && customers.length === 0">
+            <td class="px-6 py-4" colspan="4">No customers found.</td>
           </tr>
         </tbody>
       </table>

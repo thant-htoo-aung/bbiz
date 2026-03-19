@@ -1,47 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useInventoryStore } from '../stores/inventoryStore'
 import { Icon } from '@iconify/vue'
-import type { Item } from '../models/item'
 
 const inventoryStore = useInventoryStore()
 const { items, loading } = storeToRefs(inventoryStore)
-
-const showForm = ref(false)
-const editingId = ref<number | null>(null)
-const form = ref<Partial<Item>>({
-  name: '',
-  description: '',
-  quantity: 0,
-  unit: 'pcs',
-})
-
-async function saveItem() {
-  if (editingId.value) {
-    await inventoryStore.update(editingId.value, form.value)
-  } else {
-    await inventoryStore.create(form.value)
-  }
-  cancelForm()
-}
-
-function editItem(item: Item) {
-  editingId.value = item.id
-  form.value = { ...item }
-  showForm.value = true
-}
 
 async function deleteItem(id: number) {
   if (confirm('Are you sure?')) {
     await inventoryStore.remove(id)
   }
-}
-
-function cancelForm() {
-  showForm.value = false
-  editingId.value = null
-  form.value = { name: '', description: '', quantity: 0, unit: 'pcs' }
 }
 
 onMounted(() => inventoryStore.fetchAll())
@@ -50,67 +19,14 @@ onMounted(() => inventoryStore.fetchAll())
 <template>
   <div class="space-y-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">Inventory Management</h1>
-      <button
-        v-if="!showForm"
-        @click="showForm = true"
+      <h1 class="text-2xl font-bold">Inventory</h1>
+      <router-link
+        to="/inventory/add"
         class="flex items-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
       >
         <Icon icon="mdi:plus" />
         Add Item
-      </button>
-    </div>
-
-    <div v-if="showForm" class="rounded-lg bg-white p-6 shadow-sm">
-      <h2 class="mb-4 text-xl font-semibold">{{ editingId ? 'Edit' : 'Add' }} Item</h2>
-      <form @submit.prevent="saveItem" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Item Name</label>
-          <input
-            v-model="form.name"
-            required
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Quantity</label>
-          <input
-            v-model.number="form.quantity"
-            type="number"
-            required
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700">Unit</label>
-          <input
-            v-model="form.unit"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          />
-        </div>
-        <div class="md:col-span-2 lg:col-span-3">
-          <label class="block text-sm font-medium text-gray-700">Description</label>
-          <textarea
-            v-model="form.description"
-            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-          ></textarea>
-        </div>
-        <div class="md:col-span-2 lg:col-span-3 flex justify-end gap-2">
-          <button
-            type="button"
-            @click="cancelForm"
-            class="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-50"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            class="rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
-          >
-            Save
-          </button>
-        </div>
-      </form>
+      </router-link>
     </div>
 
     <div class="rounded-lg bg-white shadow-sm overflow-hidden">
@@ -155,13 +71,19 @@ onMounted(() => inventoryStore.fetchAll())
               </span>
             </td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <button @click="editItem(item)" class="text-blue-600 hover:text-blue-900">
-                <Icon icon="mdi:pencil" />
-              </button>
+              <router-link
+                :to="`/inventory/${item.id}`"
+                class="text-blue-600 hover:text-blue-900 inline-flex"
+              >
+                <Icon icon="mdi:eye" />
+              </router-link>
               <button @click="deleteItem(item.id)" class="text-red-600 hover:text-red-900">
                 <Icon icon="mdi:delete" />
               </button>
             </td>
+          </tr>
+          <tr v-if="!loading && items.length === 0">
+            <td class="px-6 py-4" colspan="4">No items found.</td>
           </tr>
         </tbody>
       </table>

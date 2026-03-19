@@ -5,6 +5,7 @@ import { gateService } from '../services/gate.service'
 
 export const useGateStore = defineStore('gate', () => {
   const gates = ref<Gate[]>([])
+  const gate = ref<Gate | null>(null)
   const loading = ref(false)
   const error = ref<string | null>(null)
 
@@ -36,5 +37,18 @@ export const useGateStore = defineStore('gate', () => {
     await fetchAll()
   }
 
-  return { gates, loading, error, fetchAll, create, update, remove }
+  async function fetchById(id: number) {
+    loading.value = true
+    error.value = null
+    try {
+      gate.value = await gateService.getById(id)
+    } catch (e: any) {
+      error.value = e?.message ?? 'Failed to load gate'
+      throw e
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return { gates, gate, loading, error, fetchAll, fetchById, create, update, remove }
 })

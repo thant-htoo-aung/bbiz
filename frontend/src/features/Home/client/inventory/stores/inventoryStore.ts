@@ -5,6 +5,7 @@ import { inventoryService } from '../services/inventory.service'
 
 export const useInventoryStore = defineStore('inventory', () => {
   const items = ref<Item[]>([])
+  const item = ref<Item | null>(null)
   const loading = ref(false)
   const error = ref<string | null>(null)
 
@@ -36,5 +37,18 @@ export const useInventoryStore = defineStore('inventory', () => {
     await fetchAll()
   }
 
-  return { items, loading, error, fetchAll, create, update, remove }
+  async function fetchById(id: number) {
+    loading.value = true
+    error.value = null
+    try {
+      item.value = await inventoryService.getById(id)
+    } catch (e: any) {
+      error.value = e?.message ?? 'Failed to load item'
+      throw e
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return { items, item, loading, error, fetchAll, fetchById, create, update, remove }
 })

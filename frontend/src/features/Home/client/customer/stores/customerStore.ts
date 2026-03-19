@@ -5,6 +5,7 @@ import { customerService } from '../services/customer.service'
 
 export const useCustomerStore = defineStore('customer', () => {
   const customers = ref<Customer[]>([])
+  const customer = ref<Customer | null>(null)
   const loading = ref(false)
   const error = ref<string | null>(null)
 
@@ -36,5 +37,18 @@ export const useCustomerStore = defineStore('customer', () => {
     await fetchAll()
   }
 
-  return { customers, loading, error, fetchAll, create, update, remove }
+  async function fetchById(id: number) {
+    loading.value = true
+    error.value = null
+    try {
+      customer.value = await customerService.getById(id)
+    } catch (e: any) {
+      error.value = e?.message ?? 'Failed to load customer'
+      throw e
+    } finally {
+      loading.value = false
+    }
+  }
+
+  return { customers, customer, loading, error, fetchAll, fetchById, create, update, remove }
 })

@@ -5,4 +5,18 @@ export const CUSTOMERS_ROUTE = {
   meta: { requiresAuth: true, title: 'Customers' },
 }
 
-export default [CUSTOMERS_ROUTE]
+export const CUSTOMERS_ADD_ROUTE = {
+  path: 'customers/add',
+  name: 'customers-add',
+  component: () => import('../pages/CustomerAddPage.vue'),
+  meta: { requiresAuth: true, title: 'Add Customer' },
+}
+
+export const CUSTOMERS_DETAIL_ROUTE = {
+  path: 'customers/:id',
+  name: 'customers-detail',
+  component: () => import('../pages/CustomerDetailPage.vue'),
+  meta: { requiresAuth: true, title: 'Customer Detail' },
+}
+
+export default [CUSTOMERS_ROUTE, CUSTOMERS_ADD_ROUTE, CUSTOMERS_DETAIL_ROUTE]
