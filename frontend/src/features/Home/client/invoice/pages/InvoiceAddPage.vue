@@ -37,4 +37,3 @@ async function createInvoice(data: Partial<Invoice>) {
     </div>
   </div>
 </template>
-

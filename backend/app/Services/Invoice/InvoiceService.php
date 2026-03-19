@@ -30,4 +30,3 @@ class InvoiceService
         $this->invoiceRepository->delete($invoice);
     }
 }
-

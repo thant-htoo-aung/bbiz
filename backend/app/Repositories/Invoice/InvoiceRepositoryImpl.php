@@ -12,4 +12,3 @@ class InvoiceRepositoryImpl extends BaseRepositoryImpl implements InvoiceReposit
         parent::__construct($model);
     }
 }
-

@@ -52,4 +52,3 @@ export const useInvoiceStore = defineStore('invoice', () => {
 
   return { invoices, invoice, loading, error, fetchAll, fetchById, create, update, remove }
 })
-

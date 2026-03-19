@@ -14,4 +14,3 @@ class InvoiceCollection extends ResourceCollection
         ];
     }
 }
-

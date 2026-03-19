@@ -20,4 +20,3 @@ export const invoiceService = {
     return invoiceRepository.delete(id)
   },
 }
-

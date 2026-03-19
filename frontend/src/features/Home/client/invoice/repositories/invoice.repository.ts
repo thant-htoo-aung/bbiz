@@ -27,4 +27,3 @@ export class InvoiceRepository {
     await httpClient.delete(`client/invoices/${id}`)
   }
 }
-

@@ -37,4 +37,3 @@ class InvoicePolicy
         return false;
     }
 }
-

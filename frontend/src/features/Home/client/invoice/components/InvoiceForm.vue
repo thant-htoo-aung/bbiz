@@ -56,7 +56,8 @@ function submit() {
       form.value.customer_id === null || form.value.customer_id === undefined
         ? null
         : Number(form.value.customer_id),
-    total: form.value.total === undefined || form.value.total === null ? 0 : Number(form.value.total),
+    total:
+      form.value.total === undefined || form.value.total === null ? 0 : Number(form.value.total),
   }
   emit('submit', payload)
 }
@@ -153,4 +154,3 @@ function submit() {
     </div>
   </form>
 </template>
-

@@ -23,4 +23,3 @@ class InvoiceResource extends JsonResource
         ];
     }
 }
-

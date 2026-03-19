@@ -29,4 +29,3 @@ class InvoiceUpdateRequest extends FormRequest
         ];
     }
 }
-

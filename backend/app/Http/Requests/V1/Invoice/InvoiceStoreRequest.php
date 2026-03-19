@@ -25,4 +25,3 @@ class InvoiceStoreRequest extends FormRequest
         ];
     }
 }
-

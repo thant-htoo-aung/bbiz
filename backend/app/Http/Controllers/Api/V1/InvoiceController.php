@@ -48,4 +48,3 @@ class InvoiceController extends Controller
         return response()->noContent();
     }
 }
-
