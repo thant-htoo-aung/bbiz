@@ -11,7 +11,10 @@ const router = useRouter()
 
 const isSystemAdmin = computed(() => authStore.user?.role === 'System Admin')
 
-const menuItems = [{ name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/' }]
+const menuItems = [
+  { name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/' },
+  { name: 'Invoices', icon: 'mdi:receipt-text', route: '/invoices' },
+]
 
 const managementItems = [
   { name: 'Gates', icon: 'mdi:gate', route: '/gates' },

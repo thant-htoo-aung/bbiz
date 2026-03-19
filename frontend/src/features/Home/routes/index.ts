@@ -5,6 +5,7 @@ import carRoutes from '../client/car/routes'
 import driverRoutes from '../client/driver/routes'
 import customerRoutes from '../client/customer/routes'
 import inventoryRoutes from '../client/inventory/routes'
+import invoiceRoutes from '../client/invoice/routes'
 import profileRoutes from '../client/profile/routes'
 import adminRoutes from '../admin/routes'
 
@@ -19,6 +20,7 @@ export const HOME_ROUTE = {
     ...driverRoutes,
     ...customerRoutes,
     ...inventoryRoutes,
+    ...invoiceRoutes,
     ...profileRoutes,
   ],
 }
