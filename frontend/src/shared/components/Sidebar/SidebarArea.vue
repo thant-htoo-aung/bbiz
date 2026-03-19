@@ -14,6 +14,7 @@ const isSystemAdmin = computed(() => authStore.user?.role === 'System Admin')
 const menuItems = [
   { name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/' },
   { name: 'Invoices', icon: 'mdi:receipt-text', route: '/invoices' },
+  { name: 'Tracking', icon: 'mdi:map-marker-path', route: '/trackings' },
 ]
 
 const managementItems = [

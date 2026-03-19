@@ -8,12 +8,14 @@ use App\Models\Driver;
 use App\Models\Gate;
 use App\Models\Invoice;
 use App\Models\Item;
+use App\Models\Tracking;
 use App\Policies\CarPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DriverPolicy;
 use App\Policies\GatePolicy;
 use App\Policies\InvoicePolicy;
 use App\Policies\ItemPolicy;
+use App\Policies\TrackingPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -25,6 +27,7 @@ class AuthServiceProvider extends ServiceProvider
         Customer::class => CustomerPolicy::class,
         Invoice::class => InvoicePolicy::class,
         Item::class => ItemPolicy::class,
+        Tracking::class => TrackingPolicy::class,
     ];
 
     public function boot(): void

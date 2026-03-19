@@ -14,6 +14,8 @@ use App\Repositories\Invoice\InvoiceRepository;
 use App\Repositories\Invoice\InvoiceRepositoryImpl;
 use App\Repositories\Item\ItemRepository;
 use App\Repositories\Item\ItemRepositoryImpl;
+use App\Repositories\Tracking\TrackingRepository;
+use App\Repositories\Tracking\TrackingRepositoryImpl;
 use Illuminate\Support\ServiceProvider;
 
 class RepositoryServiceProvider extends ServiceProvider
@@ -26,5 +28,6 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(CustomerRepository::class, CustomerRepositoryImpl::class);
         $this->app->bind(InvoiceRepository::class, InvoiceRepositoryImpl::class);
         $this->app->bind(ItemRepository::class, ItemRepositoryImpl::class);
+        $this->app->bind(TrackingRepository::class, TrackingRepositoryImpl::class);
     }
 }

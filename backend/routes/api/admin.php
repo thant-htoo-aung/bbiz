@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Admin\DriverController;
 use App\Http\Controllers\Api\Admin\GateController;
 use App\Http\Controllers\Api\Admin\InvoiceController;
 use App\Http\Controllers\Api\Admin\ItemController;
+use App\Http\Controllers\Api\Admin\TrackingController;
 use Illuminate\Support\Facades\Route;
 
 Route::apiResource('gates', GateController::class)->except(['create', 'edit']);
@@ -14,3 +15,4 @@ Route::apiResource('drivers', DriverController::class)->except(['create', 'edit'
 Route::apiResource('customers', CustomerController::class)->except(['create', 'edit']);
 Route::apiResource('invoices', InvoiceController::class)->except(['create', 'edit']);
 Route::apiResource('items', ItemController::class)->except(['create', 'edit']);
+Route::apiResource('trackings', TrackingController::class)->except(['create', 'edit']);
