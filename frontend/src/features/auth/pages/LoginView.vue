@@ -1,3 +1,29 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useRouter } from 'vue-router'
+import { Icon } from '@iconify/vue'
+import { useAuthStore } from '../stores/authStore'
+
+const email = ref('')
+const password = ref('')
+const authStore = useAuthStore()
+const { loading, error } = storeToRefs(authStore)
+const router = useRouter()
+
+async function handleLogin() {
+  try {
+    await authStore.login({
+      email: email.value,
+      password: password.value,
+    })
+    router.push('/')
+  } catch {
+    // do nothing
+  }
+}
+</script>
+
 <template>
   <div class="flex h-screen items-center justify-center bg-gray-100 p-4">
     <div class="w-full max-w-md space-y-8 rounded-xl bg-white p-8 shadow-lg">
@@ -73,29 +99,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref } from 'vue'
-import { useAuthStore } from '../features/auth/stores/authStore'
-import { useRouter } from 'vue-router'
-import { storeToRefs } from 'pinia'
-import { Icon } from '@iconify/vue'
-
-const email = ref('')
-const password = ref('')
-const authStore = useAuthStore()
-const { loading, error } = storeToRefs(authStore)
-const router = useRouter()
-
-const handleLogin = async () => {
-  try {
-    await authStore.login({
-      email: email.value,
-      password: password.value,
-    })
-    router.push('/')
-  } catch (err: any) {
-    // Error is handled in the store
-  }
-}
-</script>

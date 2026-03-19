@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Login from '@/views/Login.vue'
+import LoginView from './LoginView.vue'
 </script>
 
 <template>
-  <Login />
+  <LoginView />
 </template>

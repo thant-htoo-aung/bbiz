@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Dashboard from '@/views/Dashboard.vue'
+import DashboardView from './DashboardView.vue'
 </script>
 
 <template>
-  <Dashboard />
+  <DashboardView />
 </template>
