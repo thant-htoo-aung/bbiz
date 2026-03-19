@@ -1,3 +1,5 @@
 node_modules
 .lefthook
 
+docker/mysql/data/**
+!docker/mysql/data/.gitignore
