@@ -69,7 +69,8 @@ async function logout() {
                 :title="sidebarStore.isCollapsed ? item.name : undefined"
                 class="group relative flex items-center gap-2.5 rounded-sm py-2 font-medium text-gray-300 duration-300 ease-in-out hover:bg-gray-800 hover:text-white"
                 :class="sidebarStore.isCollapsed ? 'justify-center px-3' : 'px-4'"
-                active-class="bg-gray-800 text-white"
+                :active-class="item.route === '/' ? '' : 'bg-gray-800 text-white'"
+                :exact-active-class="item.route === '/' ? 'bg-gray-800 text-white' : ''"
               >
                 <span class="flex h-6 w-6 items-center justify-center">
                   <Icon :icon="item.icon" class="h-6 w-6" />
