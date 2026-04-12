@@ -7,13 +7,16 @@ import customerRoutes from '../client/customer/routes'
 import inventoryRoutes from '../client/inventory/routes'
 import invoiceRoutes from '../client/invoice/routes'
 import trackingRoutes from '../client/tracking/routes'
+import companyRoutes from '../client/company/routes'
+import companyUserRoutes from '../client/companyUser/routes'
+import auditLogRoutes from '../client/auditLog/routes'
 import profileRoutes from '../client/profile/routes'
 import adminRoutes from '../admin/routes'
 
 export const HOME_ROUTE = {
   path: '/',
   component: HomeRouter,
-  meta: { requiresAuth: true },
+  meta: { requiresAuth: true, systemUserOnly: true },
   children: [
     ...dashboardRoutes,
     ...gateRoutes,
@@ -23,6 +26,9 @@ export const HOME_ROUTE = {
     ...inventoryRoutes,
     ...invoiceRoutes,
     ...trackingRoutes,
+    ...companyRoutes,
+    ...companyUserRoutes,
+    ...auditLogRoutes,
     ...profileRoutes,
   ],
 }

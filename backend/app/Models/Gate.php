@@ -3,8 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Models\Concerns\CompanyScoped;
 
 class Gate extends Model
 {
-    protected $fillable = ['name', 'location', 'status'];
+    use CompanyScoped;
+
+    protected $fillable = ['company_id', 'name', 'location', 'status'];
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
 }

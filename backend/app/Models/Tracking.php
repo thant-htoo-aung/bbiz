@@ -5,10 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Models\Concerns\CompanyScoped;
 
 class Tracking extends Model
 {
+    use CompanyScoped;
+
     protected $fillable = [
+        'company_id',
         'car_id',
         'driver_id',
         'departure_at',
@@ -22,6 +26,11 @@ class Tracking extends Model
         'departure_at' => 'datetime',
         'arrival_at' => 'datetime',
     ];
+
+    public function company(): BelongsTo
+    {
+        return $this->belongsTo(Company::class);
+    }
 
     public function car(): BelongsTo
     {

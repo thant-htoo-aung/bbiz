@@ -7,6 +7,10 @@ export interface User {
   name: string
   email: string
   role: string
+  company_id?: number | null
+  company_role?: 'owner' | 'admin' | 'staff' | null
+  permissions?: string[]
+  is_active?: boolean
 }
 
 export const useAuthStore = defineStore('auth', () => {

@@ -10,22 +10,49 @@ const authStore = useAuthStore()
 const router = useRouter()
 
 const isSystemAdmin = computed(() => authStore.user?.role === 'System Admin')
+const isCompanyAdmin = computed(() => ['owner', 'admin'].includes(authStore.user?.company_role ?? ''))
+const userPermissions = computed(() => authStore.user?.permissions ?? [])
+
+function canAccess(permission?: string) {
+  if (!permission) return true
+  if (isCompanyAdmin.value) return true
+  return userPermissions.value.includes(permission)
+}
 
 const menuItems = [
-  { name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/' },
-  { name: 'Invoices', icon: 'mdi:receipt-text', route: '/invoices' },
-  { name: 'Tracking', icon: 'mdi:map-marker-path', route: '/trackings' },
+  { name: 'Dashboard', icon: 'mdi:view-dashboard', route: '/', permission: 'dashboard' },
+  { name: 'Invoices', icon: 'mdi:receipt-text', route: '/invoices', permission: 'invoices' },
+  { name: 'Tracking', icon: 'mdi:map-marker-path', route: '/trackings', permission: 'trackings' },
 ]
 
 const managementItems = [
-  { name: 'Gates', icon: 'mdi:gate', route: '/gates' },
-  { name: 'Cars', icon: 'mdi:car', route: '/cars' },
-  { name: 'Drivers', icon: 'mdi:account-tie', route: '/drivers' },
-  { name: 'Customers', icon: 'mdi:account-group', route: '/customers' },
-  { name: 'Inventory', icon: 'mdi:package-variant-closed', route: '/inventory' },
+  { name: 'Company', icon: 'mdi:domain', route: '/company', permission: 'company' },
+  { name: 'Gates', icon: 'mdi:gate', route: '/gates', permission: 'gates' },
+  { name: 'Cars', icon: 'mdi:car', route: '/cars', permission: 'cars' },
+  { name: 'Drivers', icon: 'mdi:account-tie', route: '/drivers', permission: 'drivers' },
+  { name: 'Customers', icon: 'mdi:account-group', route: '/customers', permission: 'customers' },
+  { name: 'Inventory', icon: 'mdi:package-variant-closed', route: '/inventory', permission: 'inventory' },
+  { name: 'Audit History', icon: 'mdi:clipboard-text-clock', route: '/audit-logs', permission: 'audit_logs' },
 ]
 
-const adminItems = [{ name: 'Admin Portal', icon: 'mdi:shield-crown-outline', route: '/admin' }]
+const managementItemsComputed = computed(() => {
+  const base = managementItems.filter((i) => canAccess((i as any).permission))
+  if (isCompanyAdmin.value) {
+    return [...base, { name: 'Users', icon: 'mdi:account-multiple', route: '/users', permission: 'users' }].filter(
+      (i) => canAccess((i as any).permission),
+    )
+  }
+  return base
+})
+
+const menuItemsComputed = computed(() => menuItems.filter((i) => canAccess((i as any).permission)))
+
+const adminItems = [
+  { name: 'Admin Portal', icon: 'mdi:shield-crown-outline', route: '/admin' },
+  { name: 'Companies', icon: 'mdi:domain', route: '/admin/companies' },
+  { name: 'Users', icon: 'mdi:account-multiple', route: '/admin/users' },
+  { name: 'Audit Logs', icon: 'mdi:clipboard-text-clock', route: '/admin/audit-logs' },
+]
 
 async function logout() {
   await authStore.logout()
@@ -67,7 +94,7 @@ async function logout() {
           </h3>
 
           <ul class="mb-6 flex flex-col gap-1.5">
-            <li v-for="item in menuItems" :key="item.name">
+            <li v-for="item in menuItemsComputed" :key="item.name">
               <router-link
                 :to="item.route"
                 :title="sidebarStore.isCollapsed ? item.name : undefined"
@@ -94,7 +121,7 @@ async function logout() {
           </h3>
 
           <ul class="mb-6 flex flex-col gap-1.5">
-            <li v-for="item in managementItems" :key="item.name">
+            <li v-for="item in managementItemsComputed" :key="item.name">
               <router-link
                 :to="item.route"
                 :title="sidebarStore.isCollapsed ? item.name : undefined"

@@ -3,6 +3,7 @@
 namespace App\Http\Requests\V1\Customer;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CustomerUpdateRequest extends FormRequest
 {
@@ -17,10 +18,15 @@ class CustomerUpdateRequest extends FormRequest
     {
         $customer = $this->route('customer');
         $customerId = $customer?->id;
+        $companyId = $customer?->company_id ?? $this->user()?->company_id;
 
         return [
             'name' => ['sometimes', 'string'],
-            'email' => ['nullable', 'email', 'unique:customers,email,'.$customerId],
+            'email' => [
+                'nullable',
+                'email',
+                Rule::unique('customers', 'email')->ignore($customerId)->where('company_id', $companyId),
+            ],
             'phone' => ['nullable', 'string'],
             'address' => ['nullable', 'string'],
         ];

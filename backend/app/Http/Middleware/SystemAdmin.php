@@ -15,6 +15,10 @@ class SystemAdmin
             return response()->json(['message' => 'Forbidden.'], 403);
         }
 
+        if (! $user->is_active) {
+            return response()->json(['message' => 'User is inactive.'], 403);
+        }
+
         return $next($request);
     }
 }
