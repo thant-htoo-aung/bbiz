@@ -30,4 +30,3 @@ class CompanyService
         $this->companyRepository->delete($company);
     }
 }
-

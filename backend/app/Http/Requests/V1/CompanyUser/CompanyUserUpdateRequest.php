@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\V1\CompanyUser;
 
+use App\Support\CompanyModules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use App\Support\CompanyModules;
 
 class CompanyUserUpdateRequest extends FormRequest
 {

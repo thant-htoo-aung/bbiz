@@ -52,4 +52,3 @@ export const useAdminUserStore = defineStore('admin-users', () => {
 
   return { users, user, loading, error, fetchAll, fetchById, create, update, remove }
 })
-

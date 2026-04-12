@@ -27,4 +27,3 @@ export class CompanyRepository {
     await httpClient.delete(`admin/companies/${id}`)
   }
 }
-

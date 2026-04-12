@@ -31,4 +31,3 @@ class CompanyResource extends JsonResource
         ];
     }
 }
-

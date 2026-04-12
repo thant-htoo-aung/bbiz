@@ -28,4 +28,3 @@ class CompanyUpdateRequest extends FormRequest
         ];
     }
 }
-

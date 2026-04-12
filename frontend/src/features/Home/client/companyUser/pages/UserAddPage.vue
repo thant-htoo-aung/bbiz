@@ -36,4 +36,3 @@ async function createUser(payload: any) {
     </div>
   </div>
 </template>
-

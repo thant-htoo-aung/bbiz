@@ -63,4 +63,3 @@ class UserPolicy
             && $model->id !== $user->id;
     }
 }
-

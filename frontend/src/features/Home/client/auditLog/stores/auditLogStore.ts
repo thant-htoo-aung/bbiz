@@ -41,4 +41,3 @@ export const useAuditLogStore = defineStore('audit-logs', () => {
 
   return { logs, log, meta, loading, error, fetchAll, fetchById }
 })
-

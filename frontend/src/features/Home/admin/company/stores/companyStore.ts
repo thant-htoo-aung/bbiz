@@ -52,4 +52,3 @@ export const useCompanyStore = defineStore('admin-companies', () => {
 
   return { companies, company, loading, error, fetchAll, fetchById, create, update, remove }
 })
-

@@ -31,4 +31,3 @@ class ClientCompanyUpdateRequest extends FormRequest
         ];
     }
 }
-

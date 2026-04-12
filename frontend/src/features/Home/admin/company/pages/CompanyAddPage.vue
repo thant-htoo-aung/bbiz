@@ -36,4 +36,3 @@ async function createCompany(payload: any) {
     </div>
   </div>
 </template>
-

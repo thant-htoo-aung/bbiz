@@ -28,4 +28,3 @@ class CompanyStoreRequest extends FormRequest
         ];
     }
 }
-

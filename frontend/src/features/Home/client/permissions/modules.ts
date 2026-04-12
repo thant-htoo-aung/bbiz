@@ -30,7 +30,9 @@ export const COMPANY_MODULES: CompanyModuleOption[] = [
   { key: 'users', label: 'Users' },
 ]
 
-export function defaultModulesForCompanyRole(companyRole: 'owner' | 'admin' | 'staff' | null | undefined) {
+export function defaultModulesForCompanyRole(
+  companyRole: 'owner' | 'admin' | 'staff' | null | undefined,
+) {
   const base: CompanyModuleKey[] = [
     'dashboard',
     'invoices',
@@ -48,4 +50,3 @@ export function defaultModulesForCompanyRole(companyRole: 'owner' | 'admin' | 's
 
   return base
 }
-

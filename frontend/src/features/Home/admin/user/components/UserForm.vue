@@ -73,11 +73,18 @@ function submit() {
     name: form.value.name,
     email: form.value.email,
     role: form.value.role,
-    company_id: canSelectCompany.value ? (form.value.company_id ? Number(form.value.company_id) : null) : null,
+    company_id: canSelectCompany.value
+      ? form.value.company_id
+        ? Number(form.value.company_id)
+        : null
+      : null,
     is_active: !!form.value.is_active,
   }
 
-  if (props.passwordRequired || (form.value.password && String(form.value.password).trim().length > 0)) {
+  if (
+    props.passwordRequired ||
+    (form.value.password && String(form.value.password).trim().length > 0)
+  ) {
     payload.password = form.value.password
   }
 

@@ -18,4 +18,3 @@ class CompanyRepositoryImpl extends BaseRepositoryImpl implements CompanyReposit
         return $this->model->newQuery()->latest()->get();
     }
 }
-

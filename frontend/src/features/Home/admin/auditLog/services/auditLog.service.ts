@@ -10,4 +10,3 @@ export const auditLogService = {
     return auditLogRepository.getById(id)
   },
 }
-

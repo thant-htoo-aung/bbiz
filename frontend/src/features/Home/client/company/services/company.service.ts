@@ -11,4 +11,3 @@ export const companyService = {
     return companyRepository.update(data)
   },
 }
-

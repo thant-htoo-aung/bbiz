@@ -24,4 +24,3 @@ class UserStoreRequest extends FormRequest
         ];
     }
 }
-

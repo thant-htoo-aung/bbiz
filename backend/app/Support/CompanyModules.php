@@ -5,15 +5,25 @@ namespace App\Support;
 class CompanyModules
 {
     public const DASHBOARD = 'dashboard';
+
     public const INVOICES = 'invoices';
+
     public const TRACKINGS = 'trackings';
+
     public const COMPANY = 'company';
+
     public const GATES = 'gates';
+
     public const CARS = 'cars';
+
     public const DRIVERS = 'drivers';
+
     public const CUSTOMERS = 'customers';
+
     public const INVENTORY = 'inventory';
+
     public const USERS = 'users';
+
     public const AUDIT_LOGS = 'audit_logs';
 
     public const ALL = [
@@ -53,6 +63,7 @@ class CompanyModules
 
         $out = array_keys($filtered);
         sort($out);
+
         return $out;
     }
 
@@ -78,4 +89,3 @@ class CompanyModules
         return $base;
     }
 }
-

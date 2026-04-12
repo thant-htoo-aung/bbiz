@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { CompanyUser } from '../models/user'
-import { COMPANY_MODULES, defaultModulesForCompanyRole } from '@/features/Home/client/permissions/modules'
+import {
+  COMPANY_MODULES,
+  defaultModulesForCompanyRole,
+} from '@/features/Home/client/permissions/modules'
 
 const props = withDefaults(
   defineProps<{
@@ -81,7 +84,10 @@ function submit() {
     permissions: Array.isArray(form.value.permissions) ? form.value.permissions : [],
   }
 
-  if (props.passwordRequired || (form.value.password && String(form.value.password).trim().length > 0)) {
+  if (
+    props.passwordRequired ||
+    (form.value.password && String(form.value.password).trim().length > 0)
+  ) {
     payload.password = form.value.password
   }
 

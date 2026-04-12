@@ -20,4 +20,3 @@ export const userService = {
     return userRepository.delete(id)
   },
 }
-

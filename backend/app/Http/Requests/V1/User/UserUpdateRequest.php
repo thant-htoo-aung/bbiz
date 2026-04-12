@@ -28,4 +28,3 @@ class UserUpdateRequest extends FormRequest
         ];
     }
 }
-

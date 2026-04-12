@@ -73,4 +73,3 @@ class AuditLogController extends Controller
         return new AuditLogResource($audit_log->load(['actor', 'company']));
     }
 }
-

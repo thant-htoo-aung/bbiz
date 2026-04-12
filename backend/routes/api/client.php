@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Api\Client\AuditLogController;
 use App\Http\Controllers\Api\Client\CarController;
+use App\Http\Controllers\Api\Client\CompanyController;
 use App\Http\Controllers\Api\Client\CustomerController;
 use App\Http\Controllers\Api\Client\DriverController;
 use App\Http\Controllers\Api\Client\GateController;
@@ -8,8 +10,6 @@ use App\Http\Controllers\Api\Client\InvoiceController;
 use App\Http\Controllers\Api\Client\ItemController;
 use App\Http\Controllers\Api\Client\TrackingController;
 use App\Http\Controllers\Api\Client\UserController;
-use App\Http\Controllers\Api\Client\CompanyController;
-use App\Http\Controllers\Api\Client\AuditLogController;
 use Illuminate\Support\Facades\Route;
 
 Route::apiResource('gates', GateController::class)->except(['create', 'edit'])->middleware('company-module:gates');

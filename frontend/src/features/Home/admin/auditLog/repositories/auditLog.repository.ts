@@ -15,4 +15,3 @@ export class AuditLogRepository {
     return httpClient.get<{ data: AuditLog }>(`admin/audit-logs/${id}`)
   }
 }
-

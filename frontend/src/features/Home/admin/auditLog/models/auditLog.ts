@@ -31,4 +31,3 @@ export interface AuditMeta {
   per_page: number
   total: number
 }
-

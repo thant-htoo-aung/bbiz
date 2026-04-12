@@ -34,4 +34,3 @@ class AuditLogPolicy
         return (int) $auditLog->company_id === (int) $user->company_id;
     }
 }
-

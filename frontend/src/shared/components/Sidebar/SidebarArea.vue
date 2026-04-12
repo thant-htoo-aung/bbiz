@@ -10,7 +10,9 @@ const authStore = useAuthStore()
 const router = useRouter()
 
 const isSystemAdmin = computed(() => authStore.user?.role === 'System Admin')
-const isCompanyAdmin = computed(() => ['owner', 'admin'].includes(authStore.user?.company_role ?? ''))
+const isCompanyAdmin = computed(() =>
+  ['owner', 'admin'].includes(authStore.user?.company_role ?? ''),
+)
 const userPermissions = computed(() => authStore.user?.permissions ?? [])
 
 function canAccess(permission?: string) {
@@ -31,16 +33,27 @@ const managementItems = [
   { name: 'Cars', icon: 'mdi:car', route: '/cars', permission: 'cars' },
   { name: 'Drivers', icon: 'mdi:account-tie', route: '/drivers', permission: 'drivers' },
   { name: 'Customers', icon: 'mdi:account-group', route: '/customers', permission: 'customers' },
-  { name: 'Inventory', icon: 'mdi:package-variant-closed', route: '/inventory', permission: 'inventory' },
-  { name: 'Audit History', icon: 'mdi:clipboard-text-clock', route: '/audit-logs', permission: 'audit_logs' },
+  {
+    name: 'Inventory',
+    icon: 'mdi:package-variant-closed',
+    route: '/inventory',
+    permission: 'inventory',
+  },
+  {
+    name: 'Audit History',
+    icon: 'mdi:clipboard-text-clock',
+    route: '/audit-logs',
+    permission: 'audit_logs',
+  },
 ]
 
 const managementItemsComputed = computed(() => {
   const base = managementItems.filter((i) => canAccess((i as any).permission))
   if (isCompanyAdmin.value) {
-    return [...base, { name: 'Users', icon: 'mdi:account-multiple', route: '/users', permission: 'users' }].filter(
-      (i) => canAccess((i as any).permission),
-    )
+    return [
+      ...base,
+      { name: 'Users', icon: 'mdi:account-multiple', route: '/users', permission: 'users' },
+    ].filter((i) => canAccess((i as any).permission))
   }
   return base
 })

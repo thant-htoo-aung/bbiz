@@ -32,4 +32,3 @@ class SystemUser
         return $next($request);
     }
 }
-

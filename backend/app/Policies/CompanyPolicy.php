@@ -37,4 +37,3 @@ class CompanyPolicy
         return false;
     }
 }
-

@@ -24,4 +24,3 @@ class UserRepositoryImpl extends BaseRepositoryImpl implements UserRepository
         return $this->model->newQuery()->with('company')->find($id);
     }
 }
-

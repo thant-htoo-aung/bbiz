@@ -22,14 +22,14 @@ return new class extends Migration
     {
         $indexName = $table.'_company_id_index';
 
-        Schema::table($table, function (Blueprint $blueprint) use ($table, $indexName) {
+        Schema::table($table, function (Blueprint $blueprint) use ($table) {
             if (! Schema::hasColumn($table, 'company_id')) {
                 $blueprint->foreignId('company_id')->nullable()->constrained()->nullOnDelete()->after('id');
             }
         });
 
         if (Schema::hasColumn($table, 'company_id') && ! $this->indexExists($table, $indexName)) {
-            Schema::table($table, function (Blueprint $blueprint) use ($table) {
+            Schema::table($table, function (Blueprint $blueprint) {
                 $blueprint->index('company_id');
             });
         }
@@ -91,7 +91,5 @@ return new class extends Migration
         );
     }
 
-    public function down(): void
-    {
-    }
+    public function down(): void {}
 };

@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Middleware\CompanyModulePermission;
 use App\Http\Middleware\SystemAdmin;
 use App\Http\Middleware\SystemUser;
-use App\Http\Middleware\CompanyModulePermission;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

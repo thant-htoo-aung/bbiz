@@ -33,12 +33,36 @@ onMounted(() => userStore.fetchAll())
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Active</th>
-            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Name
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Email
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Role
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Company
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Active
+            </th>
+            <th
+              class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -52,7 +76,10 @@ onMounted(() => userStore.fetchAll())
             <td class="px-6 py-4 whitespace-nowrap">{{ u.company?.name ?? '-' }}</td>
             <td class="px-6 py-4 whitespace-nowrap">{{ u.is_active ? 'Yes' : 'No' }}</td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <router-link :to="`/admin/users/${u.id}`" class="text-blue-600 hover:text-blue-900 inline-flex">
+              <router-link
+                :to="`/admin/users/${u.id}`"
+                class="text-blue-600 hover:text-blue-900 inline-flex"
+              >
                 <Icon icon="mdi:eye" />
               </router-link>
               <button @click="deleteUser(u.id)" class="text-red-600 hover:text-red-900">
@@ -68,4 +95,3 @@ onMounted(() => userStore.fetchAll())
     </div>
   </div>
 </template>
-

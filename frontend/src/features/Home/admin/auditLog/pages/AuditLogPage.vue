@@ -26,12 +26,36 @@ onMounted(() => auditLogStore.fetchAll({ per_page: 50 }))
       <table class="min-w-full divide-y divide-gray-200">
         <thead class="bg-gray-50">
           <tr>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actor</th>
-            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Auditable</th>
-            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Date
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Action
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Company
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actor
+            </th>
+            <th
+              class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Auditable
+            </th>
+            <th
+              class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+            >
+              Actions
+            </th>
           </tr>
         </thead>
         <tbody class="bg-white divide-y divide-gray-200">
@@ -44,11 +68,16 @@ onMounted(() => auditLogStore.fetchAll({ per_page: 50 }))
             <td class="px-6 py-4 whitespace-nowrap">{{ l.company?.name ?? '-' }}</td>
             <td class="px-6 py-4 whitespace-nowrap">{{ l.actor?.email ?? '-' }}</td>
             <td class="px-6 py-4 whitespace-nowrap">
-              <span v-if="l.auditable_type">{{ l.auditable_type }} #{{ l.auditable_id ?? '-' }}</span>
+              <span v-if="l.auditable_type"
+                >{{ l.auditable_type }} #{{ l.auditable_id ?? '-' }}</span
+              >
               <span v-else>-</span>
             </td>
             <td class="px-6 py-4 text-right whitespace-nowrap space-x-2">
-              <router-link :to="`/admin/audit-logs/${l.id}`" class="text-blue-600 hover:text-blue-900 inline-flex">
+              <router-link
+                :to="`/admin/audit-logs/${l.id}`"
+                class="text-blue-600 hover:text-blue-900 inline-flex"
+              >
                 <Icon icon="mdi:eye" />
               </router-link>
             </td>
@@ -61,4 +90,3 @@ onMounted(() => auditLogStore.fetchAll({ per_page: 50 }))
     </div>
   </div>
 </template>
-

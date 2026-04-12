@@ -47,12 +47,14 @@ trait CompanyScoped
 
             if ($user->company_id) {
                 $model->company_id = $user->company_id;
+
                 return;
             }
 
             $companyIdHeader = request()->header('X-Company-Id');
             if ($companyIdHeader && is_numeric($companyIdHeader)) {
                 $model->company_id = (int) $companyIdHeader;
+
                 return;
             }
 

@@ -16,4 +16,3 @@ export interface ClientCompany {
   created_at?: string
   updated_at?: string
 }
-

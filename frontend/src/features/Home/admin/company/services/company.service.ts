@@ -20,4 +20,3 @@ export const companyService = {
     return companyRepository.delete(id)
   },
 }
-

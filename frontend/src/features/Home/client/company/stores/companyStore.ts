@@ -36,4 +36,3 @@ export const useClientCompanyStore = defineStore('client-company', () => {
 
   return { company, loading, error, fetch, update }
 })
-

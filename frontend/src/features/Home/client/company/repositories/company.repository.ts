@@ -13,4 +13,3 @@ export class CompanyRepository {
     return res.data
   }
 }
-

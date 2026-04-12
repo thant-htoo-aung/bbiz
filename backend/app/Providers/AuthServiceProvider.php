@@ -2,22 +2,22 @@
 
 namespace App\Providers;
 
+use App\Models\AuditLog;
 use App\Models\Car;
+use App\Models\Company;
 use App\Models\Customer;
 use App\Models\Driver;
 use App\Models\Gate;
-use App\Models\Company;
 use App\Models\Invoice;
 use App\Models\Item;
 use App\Models\Tracking;
 use App\Models\User;
-use App\Models\AuditLog;
 use App\Policies\AuditLogPolicy;
 use App\Policies\CarPolicy;
+use App\Policies\CompanyPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DriverPolicy;
 use App\Policies\GatePolicy;
-use App\Policies\CompanyPolicy;
 use App\Policies\InvoicePolicy;
 use App\Policies\ItemPolicy;
 use App\Policies\TrackingPolicy;

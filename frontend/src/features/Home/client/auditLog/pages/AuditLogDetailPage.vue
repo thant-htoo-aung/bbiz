@@ -40,7 +40,9 @@ onMounted(async () => {
         <div><span class="font-semibold">Actor:</span> {{ log.actor?.email ?? '-' }}</div>
         <div>
           <span class="font-semibold">Auditable:</span>
-          <span v-if="log.auditable_type">{{ log.auditable_type }} #{{ log.auditable_id ?? '-' }}</span>
+          <span v-if="log.auditable_type"
+            >{{ log.auditable_type }} #{{ log.auditable_id ?? '-' }}</span
+          >
           <span v-else>-</span>
         </div>
         <div><span class="font-semibold">IP:</span> {{ log.ip ?? '-' }}</div>
@@ -48,16 +50,19 @@ onMounted(async () => {
 
       <div>
         <h2 class="font-semibold mb-2">Old Values</h2>
-        <pre class="rounded-md bg-gray-50 p-4 overflow-auto text-sm">{{ log.old_values ? JSON.stringify(log.old_values, null, 2) : '-' }}</pre>
+        <pre class="rounded-md bg-gray-50 p-4 overflow-auto text-sm">{{
+          log.old_values ? JSON.stringify(log.old_values, null, 2) : '-'
+        }}</pre>
       </div>
 
       <div>
         <h2 class="font-semibold mb-2">New Values</h2>
-        <pre class="rounded-md bg-gray-50 p-4 overflow-auto text-sm">{{ log.new_values ? JSON.stringify(log.new_values, null, 2) : '-' }}</pre>
+        <pre class="rounded-md bg-gray-50 p-4 overflow-auto text-sm">{{
+          log.new_values ? JSON.stringify(log.new_values, null, 2) : '-'
+        }}</pre>
       </div>
     </div>
 
     <div v-else class="rounded-lg bg-white p-6 shadow-sm">Not found.</div>
   </div>
 </template>
-

@@ -14,4 +14,3 @@ class UserCollection extends ResourceCollection
         ];
     }
 }
-

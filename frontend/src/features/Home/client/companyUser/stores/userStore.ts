@@ -52,4 +52,3 @@ export const useCompanyUserStore = defineStore('company-users', () => {
 
   return { users, user, loading, error, fetchAll, fetchById, create, update, deactivate }
 })
-

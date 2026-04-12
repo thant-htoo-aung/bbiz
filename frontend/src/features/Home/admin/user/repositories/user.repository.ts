@@ -27,4 +27,3 @@ export class UserRepository {
     await httpClient.delete(`admin/users/${id}`)
   }
 }
-
