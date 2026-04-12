@@ -23,7 +23,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             if (Schema::hasColumn('users', 'company_id')) {
-                $table->dropIndex(['company_id']);
                 $table->dropConstrainedForeignId('company_id');
             }
             if (Schema::hasColumn('users', 'is_active')) {
