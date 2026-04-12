@@ -12,8 +12,6 @@ use App\Models\Invoice;
 use App\Models\Item;
 use App\Models\Tracking;
 use App\Models\User;
-use App\Policies\AuditLogPolicy;
-use App\Policies\CarPolicy;
 use App\Policies\CompanyPolicy;
 use App\Policies\CustomerPolicy;
 use App\Policies\DriverPolicy;
@@ -36,7 +34,6 @@ class AuthServiceProvider extends ServiceProvider
         Item::class => ItemPolicy::class,
         Tracking::class => TrackingPolicy::class,
         User::class => UserPolicy::class,
-        AuditLog::class => AuditLogPolicy::class,
     ];
 
     public function boot(): void

@@ -9,7 +9,6 @@ export type CompanyModuleKey =
   | 'customers'
   | 'inventory'
   | 'users'
-  | 'audit_logs'
 
 export interface CompanyModuleOption {
   key: CompanyModuleKey
@@ -26,7 +25,6 @@ export const COMPANY_MODULES: CompanyModuleOption[] = [
   { key: 'drivers', label: 'Drivers' },
   { key: 'customers', label: 'Customers' },
   { key: 'inventory', label: 'Inventory' },
-  { key: 'audit_logs', label: 'Audit History' },
   { key: 'users', label: 'Users' },
 ]
 
@@ -43,7 +41,6 @@ export function defaultModulesForCompanyRole(
     'drivers',
     'customers',
     'inventory',
-    'audit_logs',
   ]
 
   if (companyRole === 'admin' || companyRole === 'owner') base.push('users')

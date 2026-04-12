@@ -24,8 +24,6 @@ class CompanyModules
 
     public const USERS = 'users';
 
-    public const AUDIT_LOGS = 'audit_logs';
-
     public const ALL = [
         self::DASHBOARD,
         self::INVOICES,
@@ -37,7 +35,6 @@ class CompanyModules
         self::CUSTOMERS,
         self::INVENTORY,
         self::USERS,
-        self::AUDIT_LOGS,
     ];
 
     public static function normalize(?array $modules, ?string $companyRole = null): array
@@ -79,7 +76,6 @@ class CompanyModules
             self::DRIVERS,
             self::CUSTOMERS,
             self::INVENTORY,
-            self::AUDIT_LOGS,
         ];
 
         if ($companyRole === 'admin' || $companyRole === 'owner') {

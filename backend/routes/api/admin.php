@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Api\Admin\AuditLogController;
 use App\Http\Controllers\Api\Admin\CarController;
 use App\Http\Controllers\Api\Admin\CompanyController;
 use App\Http\Controllers\Api\Admin\CustomerController;
@@ -21,4 +20,3 @@ Route::apiResource('users', UserController::class)->except(['create', 'edit']);
 Route::apiResource('invoices', InvoiceController::class)->except(['create', 'edit']);
 Route::apiResource('items', ItemController::class)->except(['create', 'edit']);
 Route::apiResource('trackings', TrackingController::class)->except(['create', 'edit']);
-Route::apiResource('audit-logs', AuditLogController::class)->only(['index', 'show']);

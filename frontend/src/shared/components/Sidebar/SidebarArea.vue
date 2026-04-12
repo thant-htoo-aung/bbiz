@@ -39,12 +39,6 @@ const managementItems = [
     route: '/inventory',
     permission: 'inventory',
   },
-  {
-    name: 'Audit History',
-    icon: 'mdi:clipboard-text-clock',
-    route: '/audit-logs',
-    permission: 'audit_logs',
-  },
 ]
 
 const managementItemsComputed = computed(() => {
@@ -64,7 +58,6 @@ const adminItems = [
   { name: 'Admin Portal', icon: 'mdi:shield-crown-outline', route: '/admin' },
   { name: 'Companies', icon: 'mdi:domain', route: '/admin/companies' },
   { name: 'Users', icon: 'mdi:account-multiple', route: '/admin/users' },
-  { name: 'Audit Logs', icon: 'mdi:clipboard-text-clock', route: '/admin/audit-logs' },
 ]
 
 async function logout() {

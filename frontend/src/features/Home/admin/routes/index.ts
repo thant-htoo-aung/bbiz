@@ -42,18 +42,6 @@ export const ADMIN_PORTAL_ROUTE = {
       meta: { requiresAuth: true, adminOnly: true, title: 'User Detail' },
     },
     {
-      path: 'audit-logs',
-      name: 'admin-audit-logs',
-      component: () => import('@/features/Home/admin/auditLog/pages/AuditLogPage.vue'),
-      meta: { requiresAuth: true, adminOnly: true, title: 'Audit Logs' },
-    },
-    {
-      path: 'audit-logs/:id',
-      name: 'admin-audit-logs-detail',
-      component: () => import('@/features/Home/admin/auditLog/pages/AuditLogDetailPage.vue'),
-      meta: { requiresAuth: true, adminOnly: true, title: 'Audit Log' },
-    },
-    {
       path: '',
       name: 'admin-dashboard',
       component: () => import('@/features/Home/admin/pages/AdminDashboardPage.vue'),

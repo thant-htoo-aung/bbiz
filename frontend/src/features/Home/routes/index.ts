@@ -9,7 +9,6 @@ import invoiceRoutes from '../client/invoice/routes'
 import trackingRoutes from '../client/tracking/routes'
 import companyRoutes from '../client/company/routes'
 import companyUserRoutes from '../client/companyUser/routes'
-import auditLogRoutes from '../client/auditLog/routes'
 import profileRoutes from '../client/profile/routes'
 import adminRoutes from '../admin/routes'
 
@@ -28,7 +27,6 @@ export const HOME_ROUTE = {
     ...trackingRoutes,
     ...companyRoutes,
     ...companyUserRoutes,
-    ...auditLogRoutes,
     ...profileRoutes,
   ],
 }
