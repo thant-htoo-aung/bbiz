@@ -10,12 +10,15 @@ return new class extends Migration
     {
         Schema::create('tracking_items', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('tracking_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('item_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('company_id')->constrained('companies')->cascadeOnDelete();
+            $table->foreignId('tracking_id')->constrained('trackings')->cascadeOnDelete();
+            $table->foreignId('item_id')->constrained('items')->cascadeOnDelete();
             $table->unsignedInteger('quantity')->default(1);
             $table->timestamps();
 
-            $table->unique(['tracking_id', 'item_id']);
+            $table->unique(['company_id', 'tracking_id', 'item_id']);
+            $table->index('tracking_id');
+            $table->index('item_id');
         });
     }
 

@@ -6,25 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
-            $table->string('plate_number')->unique();
+            $table->foreignId('company_id')->constrained('companies')->cascadeOnDelete();
+            $table->string('plate_number');
             $table->string('model');
             $table->string('type')->nullable();
             $table->string('color')->nullable();
             $table->string('status')->default('available');
             $table->timestamps();
+
+            $table->unique(['company_id', 'plate_number']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('cars');

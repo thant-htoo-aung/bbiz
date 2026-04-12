@@ -10,14 +10,19 @@ return new class extends Migration
     {
         Schema::create('trackings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('car_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('driver_id')->nullable()->constrained()->nullOnDelete();
-            $table->dateTime('departure_at');
+            $table->foreignId('company_id')->constrained('companies')->cascadeOnDelete();
+            $table->foreignId('car_id')->nullable()->constrained('cars')->nullOnDelete();
+            $table->foreignId('driver_id')->nullable()->constrained('drivers')->nullOnDelete();
+            $table->dateTime('departure_at')->nullable();
             $table->dateTime('arrival_at')->nullable();
             $table->string('departure_location');
             $table->string('arrival_location')->nullable();
             $table->string('status')->default('planned');
             $table->timestamps();
+
+            $table->index(['company_id', 'status']);
+            $table->index('car_id');
+            $table->index('driver_id');
         });
     }
 
