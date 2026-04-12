@@ -14,6 +14,7 @@ return new class extends Migration
 
         if ($driver === 'pgsql') {
             DB::statement("ALTER TABLE trackings ALTER COLUMN status SET DEFAULT 'planned'");
+
             return;
         }
 
@@ -29,6 +30,7 @@ return new class extends Migration
 
         if ($driver === 'pgsql') {
             DB::statement("ALTER TABLE trackings ALTER COLUMN status SET DEFAULT 'departed'");
+
             return;
         }
 
