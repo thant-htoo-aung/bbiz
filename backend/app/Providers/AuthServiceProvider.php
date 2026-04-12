@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Models\AuditLog;
 use App\Models\Car;
 use App\Models\Company;
 use App\Models\Customer;
